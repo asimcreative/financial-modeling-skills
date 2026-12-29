@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt and Interest Schedule: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/debt-and-interest-schedule/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Debt and Interest Schedule: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating interest, interest on cash, covenant tests,...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/debt-and-interest-schedule/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Debt and Interest Schedule","name":"Debt and Interest Schedule","description":"Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating interest, interest on cash, covenant tests, and safe handling of the interest circular reference. Use when someone asks \"how do I model a loan\", \"debt schedule\", \"revolver in a model\", \"cash sweep\", \"interest circular reference\", \"covenant test\", \"net debt to EBITDA in my model\", or when interest in a model is a fixed number.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/debt-and-interest-schedule/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"debt and interest schedule, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/debt-and-interest-schedule/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Debt and Interest Schedule","item":"https://asimcreative.github.io/financial-modeling-skills/skill/debt-and-interest-schedule/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Debt and Interest Schedule</nav>
+<h1>Debt and Interest Schedule</h1>
+<p>Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating interest, interest on cash, covenant tests, and safe handling of the interest circular reference. Use when someone asks &quot;how do I model a loan&quot;, &quot;debt schedule&quot;, &quot;revolver in a model&quot;, &quot;cash sweep&quot;, &quot;interest circular reference&quot;, &quot;covenant test&quot;, &quot;net debt to EBITDA in my model&quot;, or when interest in a model is a fixed number.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/debt-and-interest-schedule/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Debt links every statement: interest hits the income statement, balances sit on the balance sheet, and drawdowns and repayments move cash. The usual problems are a circular reference that crashes the file, repayments larger than the balance, and covenant tests computed on the wrong definition. This skill builds one block per tranche and keeps the circularity under control.</p>
+<h2 id="get-the-terms-from-the-documents">Get the terms from the documents</h2>
+<p>Ask the user for the facility agreement or term sheet, or at least a summary. For each tranche note:</p>
+<ul><li>Amount, currency, drawdown dates or availability period.</li><li>Repayment profile: bullet at maturity, equal instalments, an amortisation table, or a percentage of excess cash (sweep).</li><li>Interest: fixed rate, or base rate plus margin. Which base rate, how often it resets, and whether there is a floor.</li><li>Payment frequency and day count convention.</li><li>Fees: arrangement fee, commitment fee on undrawn amounts, exit or prepayment fees.</li><li>Covenants: each ratio, its exact definition, test dates and limits.</li><li>Security and ranking, if several tranches exist.</li></ul>
+<p>Covenant definitions in a facility agreement often adjust EBITDA and net debt in specific ways. Use the agreement's wording, not a textbook ratio, and tell the user to confirm with the lender or their adviser.</p>
+<h2 id="one-block-per-tranche">One block per tranche</h2>
+<pre><code class="language-text">Opening balance
++ Drawdowns
+- Scheduled repayment     = MIN(scheduled amount, opening + drawdowns)
+- Optional prepayment     = from the sweep or a user input, capped at what is left
+= Closing balance
+
+Interest expense          = rate x balance basis x period fraction
+Commitment fee            = fee rate x undrawn amount x period fraction</code></pre>
+<p>The MIN caps stop a repayment from taking the balance below zero. Add a check that every closing balance is at least zero.</p>
+<h2 id="the-revolving-credit-line">The revolving credit line</h2>
+<p>A revolver fills cash shortfalls and is repaid from surplus cash.</p>
+<pre><code class="language-text">Cash before revolver   = opening cash + cash flow before revolver movements
+Shortfall              = MAX(0, minimum cash - cash before revolver)
+Draw                   = MIN(shortfall, limit - opening revolver balance)
+Surplus                = MAX(0, cash before revolver - minimum cash)
+Repay                  = MIN(surplus, opening revolver balance)</code></pre>
+<p>If the draw is capped by the limit and cash is still below the minimum, the model has found a funding gap. Show it as a flagged output, not as negative cash hidden in a total. That flag is often the most important result in the model.</p>
+<h2 id="interest-and-the-circular-reference">Interest and the circular reference</h2>
+<p>Interest on the average balance depends on repayments, which depend on cash, which depends on interest. That loop is circular. Three ways to handle it:</p>
+<ol><li><strong>Opening balance interest.</strong> Charge interest on the opening balance. No loop. Slightly wrong when balances change a lot within the period, and the error shrinks with shorter periods. A good default for monthly models.</li><li><strong>Average balance with iteration.</strong> Turn on iterative calculation in the spreadsheet settings and add a circuit breaker: an input cell that, when set to 0, replaces the interest formula with 0 or with opening-balance interest. When an error value enters the loop, it feeds on itself; flipping the breaker off and on clears it.</li><li><strong>Closed-form or copy-paste macro.</strong> Solve the interest algebraically or with a macro that pastes values. Harder to audit; use only if the user wants it.</li></ol>
+<p>Write the chosen method on the cover sheet. Many reviewers and lenders prefer models with no circularity, so ask the user before turning iteration on.</p>
+<h2 id="floating-rates-cash-interest-and-fees">Floating rates, cash interest and fees</h2>
+<ul><li>Put the base rate curve as an input row by period, labelled with its source and date. It is a forecast, so make it part of the scenarios.</li><li>Interest income on cash should use the opening cash balance (or follow the same method as debt), at a deposit rate input.</li><li>Arrangement fees are usually spread over the loan life in the accounts, while the cash is paid at drawdown. Model the cash and the expense separately if the amounts matter; confirm the accounting treatment with the user's accountant.</li></ul>
+<h2 id="covenant-tests">Covenant tests</h2>
+<p>Build a small table per test date:</p>
+<pre><code class="language-text">Test                      Definition (from agreement)       Actual   Limit   Headroom
+Net debt / EBITDA         as defined in clause ...           ...      ...     ...
+Interest cover            EBITDA / net interest, as defined  ...      ...     ...</code></pre>
+<p>Headroom is the most useful number: by how much EBITDA could fall before the test fails. Show it in the downside scenario too. A breach in any scenario is something to tell the user plainly.</p>
+<h2 id="checks-and-output">Checks and output</h2>
+<ul><li>Sum of drawdowns minus repayments equals the change in balances.</li><li>Interest expense divided by average balance is close to the input rate.</li><li>No closing balance is negative; the revolver never exceeds its limit.</li><li>Debt on the balance sheet equals the schedule.</li></ul>
+<p>Present balances, interest, repayments, covenant headroom and any funding gap by period. Decisions to draw, repay or renegotiate debt belong to the user and their lender; the model only shows the consequences.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill debt-and-interest-schedule</code></pre><p>Or copy the <code>skills/debt-and-interest-schedule</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#get-the-terms-from-the-documents">Get the terms from the documents</a></li><li><a href="#one-block-per-tranche">One block per tranche</a></li><li><a href="#the-revolving-credit-line">The revolving credit line</a></li><li><a href="#interest-and-the-circular-reference">Interest and the circular reference</a></li><li><a href="#floating-rates-cash-interest-and-fees">Floating rates, cash interest and fees</a></li><li><a href="#covenant-tests">Covenant tests</a></li><li><a href="#checks-and-output">Checks and output</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Layout Standards: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/model-layout-standards/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Model Layout Standards: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas, one timeline, consistent columns, cell...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/model-layout-standards/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Model Layout Standards","name":"Model Layout Standards","description":"Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas, one timeline, consistent columns, cell colour rules, sign conventions, period flags and a checks sheet. Use when starting a new model, when someone asks \"how should I lay out my model\", \"model best practice\", \"my spreadsheet is a mess\", \"formatting standards for financial models\", or before handing a model to a reviewer.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/model-layout-standards/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"model layout standards, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/model-layout-standards/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Model Layout Standards","item":"https://asimcreative.github.io/financial-modeling-skills/skill/model-layout-standards/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Model Layout Standards</nav>
+<h1>Model Layout Standards</h1>
+<p>Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas, one timeline, consistent columns, cell colour rules, sign conventions, period flags and a checks sheet. Use when starting a new model, when someone asks &quot;how should I lay out my model&quot;, &quot;model best practice&quot;, &quot;my spreadsheet is a mess&quot;, &quot;formatting standards for financial models&quot;, or before handing a model to a reviewer.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/model-layout-standards/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>A good layout lets a stranger find any number's source in under a minute. The rules below are a common, practical house style. If the user's firm or client already has a style guide, follow that instead and use this only to fill gaps.</p>
+<h2 id="the-sheet-map">The sheet map</h2>
+<p>Keep the flow one way: inputs feed calculations, calculations feed outputs. Nothing on an output sheet should be typed in.</p>
+<div class="table"><table><thead><tr><th>Sheet</th><th>Holds</th><th>Never holds</th></tr></thead><tbody><tr><td>Cover</td><td>Model name, purpose, version, author, date, sheet list</td><td>Numbers</td></tr><tr><td>Inputs</td><td>Every assumption, scenario values, actuals if few</td><td>Formulas other than simple lookups</td></tr><tr><td>Actuals</td><td>Historical statements mapped to model lines</td><td>Forecast logic</td></tr><tr><td>Timing</td><td>The timeline and period flags</td><td>Business logic</td></tr><tr><td>Calculations</td><td>Revenue, costs, working capital, assets, debt, tax</td><td>Typed numbers</td></tr><tr><td>Statements</td><td>Income statement, balance sheet, cash flow</td><td>Typed numbers</td></tr><tr><td>Outputs</td><td>Summaries, charts, key ratios</td><td>Typed numbers</td></tr><tr><td>Checks</td><td>Every integrity test and one master check</td><td>Anything else</td></tr></tbody></table></div>
+<p>Small models can merge calculation sheets. Very small models can live on one sheet if the three areas are clearly marked. The one-way flow is the rule that matters.</p>
+<h2 id="one-timeline-same-columns-everywhere">One timeline, same columns everywhere</h2>
+<p>Build the time axis once on the Timing sheet and link every other sheet to it. Column G should mean the same period on every sheet. This one habit removes a whole class of errors where a formula picks up last year's number.</p>
+<pre><code class="language-text">Row   Label                 Formula idea
+1     Period start          = previous period end + 1
+2     Period end            = EOMONTH(period start, months per period - 1)
+3     Period number         = previous + 1
+4     Fiscal year           = derived from period end and fiscal year end month
+5     Actual flag           = 1 if period end &lt;= last actuals date, else 0
+6     Forecast flag         = 1 - actual flag
+7     Days in period        = period end - period start + 1</code></pre>
+<p>Flags are 1 or 0 and are multiplied into formulas, for example <code>= forecast_flag x driver_value + actual_flag x actual_value</code>. That keeps one formula across the whole row instead of a different formula where actuals end.</p>
+<h2 id="formula-rules">Formula rules</h2>
+<ul><li><strong>One formula per row.</strong> The same formula runs across every period column. If one column needs different logic, use a flag, not an edited cell.</li><li><strong>No numbers typed inside formulas.</strong> <code>=B5*1.2</code> hides an assumption. Put 1.2 on the inputs sheet with a label and a unit. Simple constants such as 12 months in a year or 100 to convert a percent are acceptable if labelled.</li><li><strong>Short formulas.</strong> If a formula needs a scroll to read, split it across helper rows. Reviewers check rows, not puzzles.</li><li><strong>Avoid fragile functions.</strong> OFFSET and INDIRECT break silently when rows move and slow the file. Prefer INDEX with MATCH, or XLOOKUP where every user's software supports it.</li><li><strong>No links to other files</strong> unless the user insists. If they do, list each link on the cover sheet.</li><li><strong>No merged cells, no hidden rows.</strong> Use grouping to fold detail. Hidden rows are where errors live.</li><li><strong>Each row has a label and a unit</strong> (currency, units, %, days, x). Put units in their own column.</li></ul>
+<h2 id="colour-and-sign-conventions">Colour and sign conventions</h2>
+<p>A common convention, to confirm with the user:</p>
+<ul><li>Inputs: blue font, often on a light fill.</li><li>Formulas: black font.</li><li>Links from another sheet: green font.</li><li>Check cells: show green when passing and red when failing, using conditional formatting.</li></ul>
+<p>Pick one sign convention and write it on the cover. Two are common: costs shown as negative numbers so every subtotal is a simple sum, or costs shown as positive with subtraction in subtotals. Mixing them in one model is a classic source of wrong totals.</p>
+<h2 id="the-checks-sheet">The checks sheet</h2>
+<p>Collect every test in one place and add a master check that is 0 only when all pass. Show the master check on every output sheet header.</p>
+<ul><li>Balance sheet balances in every period (difference within a small tolerance).</li><li>Cash on the balance sheet equals closing cash on the cash flow.</li><li>Sum of segment revenue equals total revenue.</li><li>Actuals in the model equal the source accounts.</li><li>No error values in output ranges (count of errors equals 0).</li></ul>
+<p>A check that was turned off &quot;for now&quot; must be listed on the cover as an open item.</p>
+<h2 id="versions-and-change-notes">Versions and change notes</h2>
+<p>Save each meaningful change as a new version with a date in the file name, and keep a short change log on the cover: date, who, what changed, why. Never overwrite the version a decision was based on.</p>
+<h2 id="working-on-the-user-s-file">Working on the user's file</h2>
+<p>When the user hands over an existing model, ask before restructuring it. Rearranging sheets breaks their links and their habits. Propose the layout changes as a list first, work on a copy, and keep the original untouched until they approve the result.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill model-layout-standards</code></pre><p>Or copy the <code>skills/model-layout-standards</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#the-sheet-map">The sheet map</a></li><li><a href="#one-timeline-same-columns-everywhere">One timeline, same columns everywhere</a></li><li><a href="#formula-rules">Formula rules</a></li><li><a href="#colour-and-sign-conventions">Colour and sign conventions</a></li><li><a href="#the-checks-sheet">The checks sheet</a></li><li><a href="#versions-and-change-notes">Versions and change notes</a></li><li><a href="#working-on-the-user-s-file">Working on the user's file</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

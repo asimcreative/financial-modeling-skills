@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity Table Builder: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Builds one-way and two-way sensitivity tables and tornado charts that show how a chosen output such as cash, profit, IRR or valuation moves when key inputs...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/sensitivity-table-builder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Sensitivity Table Builder: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Builds one-way and two-way sensitivity tables and tornado charts that show how a chosen output such as cash, profit, IRR or valuation moves when key inputs change, with ranges grounded in history, a...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/sensitivity-table-builder/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Sensitivity Table Builder","name":"Sensitivity Table Builder","description":"Builds one-way and two-way sensitivity tables and tornado charts that show how a chosen output such as cash, profit, IRR or valuation moves when key inputs change, with ranges grounded in history, a centre value that matches the base case, and fast, correct recalculation. Use when someone asks \"make a sensitivity table\", \"two-way data table\", \"tornado chart\", \"which assumption matters most\", \"how sensitive is the valuation to WACC and growth\", or \"what-if table in my model\".","url":"https://asimcreative.github.io/financial-modeling-skills/skill/sensitivity-table-builder/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"sensitivity table builder, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/sensitivity-table-builder/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Sensitivity Table Builder","item":"https://asimcreative.github.io/financial-modeling-skills/skill/sensitivity-table-builder/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Sensitivity Table Builder</nav>
+<h1>Sensitivity Table Builder</h1>
+<p>Builds one-way and two-way sensitivity tables and tornado charts that show how a chosen output such as cash, profit, IRR or valuation moves when key inputs change, with ranges grounded in history, a centre value that matches the base case, and fast, correct recalculation. Use when someone asks &quot;make a sensitivity table&quot;, &quot;two-way data table&quot;, &quot;tornado chart&quot;, &quot;which assumption matters most&quot;, &quot;how sensitive is the valuation to WACC and growth&quot;, or &quot;what-if table in my model&quot;.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/sensitivity-table-builder/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>A sensitivity table answers &quot;how much does the answer move if this input is wrong?&quot;. Done well, it tells the user which two or three assumptions deserve their time. Done badly, with arbitrary ranges and a centre that does not match the model, it gives false comfort.</p>
+<h2 id="choose-the-output-and-the-inputs">Choose the output and the inputs</h2>
+<p>Ask the user which single output matters for the decision: minimum cash, year-three EBITDA, equity value per share, project IRR, months of runway, covenant headroom. One table per output.</p>
+<p>Then pick inputs. Good candidates are the drivers the user is least sure of and that feed the output strongly. A quick way to find them is a one-at-a-time flex of each driver, ranked by impact (the tornado below). Run that first, then build two-way tables only for the top pairs.</p>
+<h2 id="set-honest-ranges">Set honest ranges</h2>
+<p>The range is the most important design choice, and the one most often done carelessly.</p>
+<ul><li>Base ranges on evidence: the spread of the driver in past years, the range in a supplier quote, the gap between management's plan and last year's actual.</li><li>Ranges do not have to be symmetric. A price can be more likely to fall than rise; a launch date slips later more often than it moves earlier.</li><li>Use the driver's own units. &quot;Churn 2% to 5% per month&quot; is clearer than &quot;churn plus or minus 20%&quot;.</li><li>Keep step sizes even so the table reads cleanly, and include the base value exactly as one of the steps.</li></ul>
+<h2 id="two-way-data-table-mechanics">Two-way data table mechanics</h2>
+<p>In spreadsheet programs with a data table tool (often under What-If Analysis), the layout is:</p>
+<pre><code class="language-text">          | input B values -&gt;
+  output  |  b1     b2     b3     b4     b5
+  --------+---------------------------------
+  a1      |
+  a2      |        results fill here
+  a3      |
+  input A values down the side</code></pre>
+<ul><li>The top-left corner cell links to the output.</li><li>Row values are fed to one input cell and column values to another. Both input cells must be on the same sheet as the table in the common programs. If the real inputs live on the inputs sheet, add an override cell next to the table and have the input pick the override when it is filled.</li><li>Data tables recalculate the whole model once per cell. A 7 x 7 table is 49 full recalculations. Set calculation to &quot;automatic except data tables&quot; while building, and remind the user to recalculate before reading results.</li><li>Data tables and iterative circular calculation together can give unstable results. Remove the circularity or check the table results against manual runs.</li><li>Programs without data tables need another method: a short script or macro that sets each input, recalculates and records the output, or a formula-based version if the model is small.</li></ul>
+<h2 id="prove-the-table-is-right">Prove the table is right</h2>
+<ul><li>The cell at the base values must equal the model's live output exactly. If it does not, the table is wired to the wrong input or cell.</li><li>Pick one off-centre cell, type those input values into the model by hand, and compare. They must match.</li><li>Results should move in a sensible direction and fairly smoothly. A sudden jump usually means a threshold in the model (a step cost, a covenant, a revolver limit) or an error. Find out which.</li><li>Reset any override cells to blank after use and confirm the base case is restored.</li></ul>
+<h2 id="tornado-chart">Tornado chart</h2>
+<p>For a one-at-a-time view across many inputs:</p>
+<pre><code class="language-text">For each driver:
+  low result  = output with driver at its low value, all else at base
+  high result = output with driver at its high value, all else at base
+  swing       = |high result - low result|
+Sort by swing, largest at the top, and plot as horizontal bars around the base output.</code></pre>
+<p>The chart shows which inputs dominate. It does not show what happens when several inputs move together; that is what scenarios are for.</p>
+<h2 id="reading-and-presenting">Reading and presenting</h2>
+<ul><li>State the output, its units and the live scenario above the table.</li><li>Shade cells that breach a limit the user cares about: cash below the minimum, a covenant failed, IRR below the hurdle the user sets.</li><li>Tell the user what the table means in words: &quot;Each extra point of monthly churn reduces year-three revenue by about X&quot;, or &quot;valuation is more sensitive to the discount rate than to margin across these ranges&quot;.</li><li>Avoid implying probability. A sensitivity table shows outcomes for chosen values, not their likelihood.</li></ul>
+<h2 id="for-valuation-tables">For valuation tables</h2>
+<p>The classic discount rate by long-term growth table needs one more check: every cell must have growth below the discount rate, and the implied exit multiple in each cell should be plausible. Grey out or remove combinations the user agrees are not credible rather than showing extreme values that dominate the reader's eye.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill sensitivity-table-builder</code></pre><p>Or copy the <code>skills/sensitivity-table-builder</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#choose-the-output-and-the-inputs">Choose the output and the inputs</a></li><li><a href="#set-honest-ranges">Set honest ranges</a></li><li><a href="#two-way-data-table-mechanics">Two-way data table mechanics</a></li><li><a href="#prove-the-table-is-right">Prove the table is right</a></li><li><a href="#tornado-chart">Tornado chart</a></li><li><a href="#reading-and-presenting">Reading and presenting</a></li><li><a href="#for-valuation-tables">For valuation tables</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

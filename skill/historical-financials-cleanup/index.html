@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical Financials Cleanup: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items, balance in every year, and separate...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/historical-financials-cleanup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Historical Financials Cleanup: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items, balance in every year, and separate one-off items from recurring performance, with...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/historical-financials-cleanup/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Historical Financials Cleanup","name":"Historical Financials Cleanup","description":"Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items, balance in every year, and separate one-off items from recurring performance, with every adjustment written down. Use when someone asks to \"load the historicals\", \"map the trial balance\", \"normalise EBITDA\", \"adjust for one-offs\", \"calendarise a different year end\", or when forecast ratios need a reliable base from past years.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/historical-financials-cleanup/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"historical financials cleanup, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/historical-financials-cleanup/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Historical Financials Cleanup","item":"https://asimcreative.github.io/financial-modeling-skills/skill/historical-financials-cleanup/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Historical Financials Cleanup</nav>
+<h1>Historical Financials Cleanup</h1>
+<p>Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items, balance in every year, and separate one-off items from recurring performance, with every adjustment written down. Use when someone asks to &quot;load the historicals&quot;, &quot;map the trial balance&quot;, &quot;normalise EBITDA&quot;, &quot;adjust for one-offs&quot;, &quot;calendarise a different year end&quot;, or when forecast ratios need a reliable base from past years.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/historical-financials-cleanup/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Forecast assumptions are usually anchored on past ratios: growth, margins, collection days, capex as a share of sales. If the history is mapped wrongly, every anchor is wrong. This skill gets actuals into the model in a form that ties to the source and is fit to forecast from.</p>
+<h2 id="gather-the-source-documents">Gather the source documents</h2>
+<p>Ask the user which of these exist and which they trust most.</p>
+<ul><li>Audited or reviewed annual accounts, with notes.</li><li>Management accounts (monthly or quarterly), which are faster but less checked.</li><li>The trial balance or general ledger export for each period end.</li><li>Any reconciliation between management and statutory numbers.</li></ul>
+<p>Use the same source type for every historical period where possible. If years come from different sources, flag it on the actuals sheet. Ask how many years are wanted; three is a common minimum to see a trend, but a business that changed shape recently may only have one or two relevant years.</p>
+<h2 id="map-accounts-to-model-lines">Map accounts to model lines</h2>
+<p>Build a mapping table rather than typing totals. Each ledger account maps to one model line.</p>
+<pre><code class="language-text">Account code | Account name          | Model line        | Statement | Sign
+4000         | Product sales         | Revenue - product | IS        | +
+4100         | Service income        | Revenue - service | IS        | +
+5000         | Materials             | Cost of sales     | IS        | -
+1100         | Trade debtors         | Receivables       | BS        | +
+2100         | Trade creditors       | Payables          | BS        | -</code></pre>
+<p>Then sum the trial balance by model line with SUMIFS. Benefits: a new account in next year's ledger shows up as unmapped instead of vanishing, and a reviewer can trace any number back to account codes.</p>
+<p>Add two checks: the sum of mapped amounts equals the trial balance total (usually zero for a full trial balance), and the count of unmapped accounts is zero.</p>
+<h2 id="tie-out-before-you-analyse">Tie out before you analyse</h2>
+<ul><li>Each year's income statement totals match the source (revenue, gross profit, operating profit, net income).</li><li>Each balance sheet balances and matches the source totals.</li><li>Opening retained earnings plus net income less dividends, plus or minus any other movement the accounts disclose, equals closing retained earnings. If not, find the missing movement before going further.</li><li>Comparative figures: if a later set of accounts restated the prior year, use the restated numbers and note it.</li></ul>
+<p>Do not proceed to ratios until every tie-out passes or each difference is explained in a note.</p>
+<h2 id="separate-one-offs-from-the-run-rate">Separate one-offs from the run rate</h2>
+<p>Forecasts should start from recurring performance. Typical items people adjust:</p>
+<ul><li>Restructuring, redundancy or legal settlement costs that will not recur.</li><li>Gains or losses on selling assets.</li><li>Owner costs in a private company that a new owner would not bear, or below-market owner salaries that would need to rise.</li><li>Revenue from a lost contract, or costs of a closed site.</li><li>Accounting changes that affect comparability, such as a change in how leases are presented.</li></ul>
+<p>For each adjustment, record the amount, the year, the reason and the evidence. Show reported and adjusted figures side by side; never overwrite reported numbers. Be honest about direction: a list of adjustments that only ever increases profit is a warning sign, and a buyer or lender will read it that way. Ask the user to confirm each adjustment; it is their judgement and their name on the numbers.</p>
+<h2 id="different-year-ends-and-part-years">Different year ends and part years</h2>
+<p>If a year end moved, or an acquired business has a different one, convert to the model's periods. With monthly data, re-add months into the model's fiscal years. With only annual data, a time-weighted split is an estimate; label it as one, and be careful with seasonal businesses where a simple pro-rata split misleads.</p>
+<p>A short first period (a stub) should not be compared with full years without annualising, and annualising a seasonal stub can mislead badly. Show the stub as it is and annualise only in a separate, labelled row.</p>
+<h2 id="ratios-that-seed-the-forecast">Ratios that seed the forecast</h2>
+<p>Once the history is clean, compute these for each year and look for the story behind changes:</p>
+<ul><li>Revenue growth, gross margin, operating cost lines as a share of revenue.</li><li>Receivable days, inventory days, payable days.</li><li>Capex as a share of revenue and of depreciation.</li><li>Effective tax rate (tax charge over profit before tax). It often differs from the headline rate; ask the user's accountant why before forecasting it.</li></ul>
+<h2 id="what-to-report-to-the-user">What to report to the user</h2>
+<p>List each source used, each tie-out result, each adjustment with its reason, and any number that could not be tied. Ask the user to confirm the adjustments before the forecast is built on them.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill historical-financials-cleanup</code></pre><p>Or copy the <code>skills/historical-financials-cleanup</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#gather-the-source-documents">Gather the source documents</a></li><li><a href="#map-accounts-to-model-lines">Map accounts to model lines</a></li><li><a href="#tie-out-before-you-analyse">Tie out before you analyse</a></li><li><a href="#separate-one-offs-from-the-run-rate">Separate one-offs from the run rate</a></li><li><a href="#different-year-ends-and-part-years">Different year ends and part years</a></li><li><a href="#ratios-that-seed-the-forecast">Ratios that seed the forecast</a></li><li><a href="#what-to-report-to-the-user">What to report to the user</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

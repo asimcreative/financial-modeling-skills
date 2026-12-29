@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-Statement Linking: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Connects the income statement, balance sheet and cash flow statement of a forecast so that net income flows to retained earnings, every balance sheet...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/three-statement-linking/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Three-Statement Linking: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Connects the income statement, balance sheet and cash flow statement of a forecast so that net income flows to retained earnings, every balance sheet movement has a cash flow line, cash comes from...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/three-statement-linking/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Three-Statement Linking","name":"Three-Statement Linking","description":"Connects the income statement, balance sheet and cash flow statement of a forecast so that net income flows to retained earnings, every balance sheet movement has a cash flow line, cash comes from the cash flow and not a plug, and the balance sheet balances in every period. Use when someone asks \"how do I link the three statements\", \"build a three statement model\", \"integrated financial model\", \"indirect cash flow from my forecast\", or has schedules built but no connected statements.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/three-statement-linking/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"three statement linking, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/three-statement-linking/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Three-Statement Linking","item":"https://asimcreative.github.io/financial-modeling-skills/skill/three-statement-linking/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Three-Statement Linking</nav>
+<h1>Three-Statement Linking</h1>
+<p>Connects the income statement, balance sheet and cash flow statement of a forecast so that net income flows to retained earnings, every balance sheet movement has a cash flow line, cash comes from the cash flow and not a plug, and the balance sheet balances in every period. Use when someone asks &quot;how do I link the three statements&quot;, &quot;build a three statement model&quot;, &quot;integrated financial model&quot;, &quot;indirect cash flow from my forecast&quot;, or has schedules built but no connected statements.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/three-statement-linking/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>A three-statement model is integrated when cash is calculated, not forced. The balance sheet then balances as a proof that every flow was counted once. If cash is used as a balancing figure, the model can never prove itself, and errors hide inside the cash line.</p>
+<h2 id="order-of-build">Order of build</h2>
+<ol><li>Income statement down to net income, using the revenue, cost, depreciation, interest and tax schedules.</li><li>Balance sheet lines other than cash, each linked to the closing balance of its schedule.</li><li>Equity: share capital roll-forward and retained earnings roll-forward.</li><li>Cash flow statement using the indirect method, built from the income statement and balance sheet changes.</li><li>Closing cash from the cash flow statement, linked to the balance sheet.</li><li>The balance check.</li></ol>
+<p>Build one period fully, check it, then copy across. Fixing a link in one column is easier than in sixty.</p>
+<h2 id="link-map">Link map</h2>
+<p>Every balance sheet line other than cash must appear in the cash flow, either directly or through its schedule. This table is the map to check against.</p>
+<div class="table"><table><thead><tr><th>Balance sheet line</th><th>Comes from</th><th>Cash flow line</th></tr></thead><tbody><tr><td>Receivables, inventory, prepayments</td><td>Working capital schedule</td><td>Operating: change in working capital</td></tr><tr><td>Payables, accruals, deferred revenue</td><td>Working capital schedule</td><td>Operating: change in working capital</td></tr><tr><td>Fixed assets, intangibles</td><td>Fixed asset schedule</td><td>Investing: capex, disposal proceeds; operating: depreciation added back</td></tr><tr><td>Tax payable</td><td>Tax schedule</td><td>Operating: tax expense less tax paid, or tax paid shown directly</td></tr><tr><td>Debt</td><td>Debt schedule</td><td>Financing: drawdowns and repayments</td></tr><tr><td>Share capital</td><td>Equity inputs</td><td>Financing: shares issued or bought back</td></tr><tr><td>Retained earnings</td><td>Net income less dividends</td><td>Operating: net income; financing: dividends paid</td></tr><tr><td>Dividends payable, if any</td><td>Dividend inputs</td><td>Financing: dividends paid in cash</td></tr><tr><td>Cash</td><td>Cash flow statement</td><td>Closing cash</td></tr></tbody></table></div>
+<h2 id="indirect-cash-flow-written-out">Indirect cash flow, written out</h2>
+<pre><code class="language-text">Net income
++ Depreciation and amortisation
++ Other non-cash charges (share-based pay, provisions, impairment)
+- Gains on disposal / + losses on disposal
++/- Change in working capital  (asset up = cash down; liability up = cash up)
++/- Change in tax payable
+= Cash from operations
+- Capex
++ Disposal proceeds
+= Cash from investing
++ Debt drawn - debt repaid
++ Shares issued - shares bought back
+- Dividends paid
+= Cash from financing
+Net change in cash = operations + investing + financing
+Closing cash = opening cash + net change in cash</code></pre>
+<p>Interest can sit in operating or financing depending on the accounting standard and the company's policy. Follow the user's historical accounts so forecast and actual cash flows compare.</p>
+<h2 id="tax-charge-versus-payment">Tax: charge versus payment</h2>
+<p>The tax charge on the income statement is rarely the tax paid in the same period. Build a small roll-forward: opening tax payable + tax charge - tax paid = closing tax payable. Tax payment timing (instalments, payment after year end) differs by country. Ask the user for their payment dates or have them check with their accountant. Losses carried forward can reduce future tax; rules on how much and for how long also vary, so model them only with rules the user confirms.</p>
+<h2 id="retained-earnings-and-dividends">Retained earnings and dividends</h2>
+<pre><code class="language-text">Opening retained earnings
++ Net income
+- Dividends declared
+= Closing retained earnings</code></pre>
+<p>If dividends are declared in one period and paid in the next, the gap sits in dividends payable. Whether dividends can be paid at all may depend on distributable reserves and on debt covenants. Flag it if the model pays dividends while a lender test is tight.</p>
+<h2 id="the-balance-check">The balance check</h2>
+<pre><code class="language-text">Check = total assets - total liabilities - total equity</code></pre>
+<p>Show it in every column with conditional formatting, round to a small tolerance to avoid floating point noise, and send it to the master check. The historical columns must balance before any forecast column is trusted. If it does not balance, use the balance-check-debugging skill rather than patching.</p>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Cash as a plug.</strong> Setting cash = liabilities + equity - other assets makes the check always zero and proves nothing. Never do it, and remove it if found.</li><li><strong>A balance with no cash flow line.</strong> Adding a new balance sheet item (a provision, a deposit) without its change in the cash flow breaks the balance by exactly that change.</li><li><strong>Sign flips.</strong> A working capital change with the wrong sign breaks the balance by twice the change. A difference that is double a known number is a strong hint.</li><li><strong>Opening balances.</strong> The first forecast period's opening balances must link to the last actual balance sheet, not to typed numbers.</li><li><strong>Negative cash.</strong> If closing cash goes below zero, the model needs a funding line (a revolver or an equity input), or the result must be flagged as a funding need. Negative cash on a balance sheet is not a real position.</li></ul>
+<h2 id="before-handing-over">Before handing over</h2>
+<p>Ask the user to look at the three statements together for the first two forecast periods and confirm the story makes sense: profit, cash generation, what the cash was spent on. If the user's file is being edited, describe the link changes first and get their OK before rewiring their statements.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill three-statement-linking</code></pre><p>Or copy the <code>skills/three-statement-linking</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#order-of-build">Order of build</a></li><li><a href="#link-map">Link map</a></li><li><a href="#indirect-cash-flow-written-out">Indirect cash flow, written out</a></li><li><a href="#tax-charge-versus-payment">Tax: charge versus payment</a></li><li><a href="#retained-earnings-and-dividends">Retained earnings and dividends</a></li><li><a href="#the-balance-check">The balance check</a></li><li><a href="#traps">Traps</a></li><li><a href="#before-handing-over">Before handing over</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
