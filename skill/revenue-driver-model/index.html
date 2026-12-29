@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue Driver Model: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Builds a revenue forecast from the drivers that really create sales, such as customers and churn, units and price, capacity and utilisation, or pipeline and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/revenue-driver-model/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Revenue Driver Model: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Builds a revenue forecast from the drivers that really create sales, such as customers and churn, units and price, capacity and utilisation, or pipeline and win rate, instead of a single growth...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/revenue-driver-model/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Revenue Driver Model","name":"Revenue Driver Model","description":"Builds a revenue forecast from the drivers that really create sales, such as customers and churn, units and price, capacity and utilisation, or pipeline and win rate, instead of a single growth percentage, and tests the result against history and capacity. Use when someone asks \"how do I forecast revenue\", \"build revenue drivers\", \"subscription revenue model\", \"MRR and churn forecast\", \"bottom-up vs top-down revenue\", or when a model's sales line is just last year plus a percent.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/revenue-driver-model/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"revenue driver model, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/revenue-driver-model/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Revenue Driver Model","item":"https://asimcreative.github.io/financial-modeling-skills/skill/revenue-driver-model/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Revenue Driver Model</nav>
+<h1>Revenue Driver Model</h1>
+<p>Builds a revenue forecast from the drivers that really create sales, such as customers and churn, units and price, capacity and utilisation, or pipeline and win rate, instead of a single growth percentage, and tests the result against history and capacity. Use when someone asks &quot;how do I forecast revenue&quot;, &quot;build revenue drivers&quot;, &quot;subscription revenue model&quot;, &quot;MRR and churn forecast&quot;, &quot;bottom-up vs top-down revenue&quot;, or when a model's sales line is just last year plus a percent.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/revenue-driver-model/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Revenue is usually the most important and least certain line in a model. A driver build makes the uncertainty visible: instead of arguing about &quot;20% growth&quot;, people can argue about how many customers sign, at what price, and how many leave. Those are things a sales or operations team can check.</p>
+<h2 id="pick-the-driver-shape">Pick the driver shape</h2>
+<p>Ask how the business actually earns money, then choose the closest shape. A business can need more than one, one per product line.</p>
+<div class="table"><table><thead><tr><th>Business</th><th>Driver chain</th></tr></thead><tbody><tr><td>Subscription or membership</td><td>Opening customers + new - churned = closing; revenue = average customers x price per period</td></tr><tr><td>Product sales, retail</td><td>Units sold x average selling price, by product or category</td></tr><tr><td>Capacity based (hotels, clinics, factories, transport)</td><td>Capacity x utilisation x rate</td></tr><tr><td>Project or contract (agencies, B2B)</td><td>Pipeline value x win probability x timing of delivery</td></tr><tr><td>Usage based</td><td>Active accounts x usage per account x price per unit of usage</td></tr><tr><td>Marketplace</td><td>Gross transaction value x take rate</td></tr><tr><td>Store or branch roll-out</td><td>Number of sites x revenue per mature site x ramp-up curve for new sites</td></tr></tbody></table></div>
+<p>Top-down (market size x share) is a useful cross-check, but rarely a good primary driver for a small business, because market share is the one number nobody can observe. Use it to sanity check the bottom-up result.</p>
+<h2 id="the-subscription-build-step-by-step">The subscription build, step by step</h2>
+<p>Write the rows in this order so each depends only on rows above it.</p>
+<pre><code class="language-text">Opening customers         = previous closing customers
+New customers             = input (or leads x conversion rate)
+Churned customers         = opening customers x churn rate per period
+Closing customers         = opening + new - churned
+Average customers         = (opening + closing) / 2
+Price per period          = input, with price changes on their effective date
+Revenue                   = average customers x price per period</code></pre>
+<p>Points that experts check:</p>
+<ul><li><strong>Churn period must match the model period.</strong> A monthly churn rate is not an annual rate divided by 12. If annual retention is r, the equivalent monthly retention is r raised to the power 1/12, and monthly churn is 1 minus that.</li><li><strong>Churn applies to the opening base</strong>, not to the closing base, or new customers are churned in the month they join.</li><li><strong>Average versus opening customers.</strong> Using the average assumes sign-ups and cancellations spread evenly through the period. If most customers join on the first of the month, opening plus new is closer. State the choice.</li><li><strong>Bookings, billings and revenue differ.</strong> An annual contract paid up front is cash now, revenue over twelve months. Revenue recognition rules depend on the accounting standard; for anything beyond simple cases, ask the user's accountant. Model billings and deferred revenue separately if cash timing matters.</li></ul>
+<h2 id="price-mix-and-seasonality">Price, mix and seasonality</h2>
+<ul><li>Put each price increase on its own input row with an effective date, not as a hidden growth rate.</li><li>If products have very different prices or margins, forecast volume by product. A single average price drifts as the mix changes.</li><li>For seasonal businesses, use a seasonality profile: twelve monthly weights that sum to 1 (or average to 1, if applied as an index), taken from past years. Apply it to annual volume, then check that the year total is unchanged.</li><li>Discounts, refunds and returns go in their own rows so gross and net revenue are both visible.</li></ul>
+<h2 id="worked-example">Worked example</h2>
+<p>Hypothetical numbers only. A subscription business starts a month with 1,000 customers. It expects 80 new customers, monthly churn of 3% and a price of 25 per month.</p>
+<pre><code class="language-text">Opening      1,000
+New             80
+Churned         30    (1,000 x 3%)
+Closing      1,050
+Average      1,025
+Revenue     25,625    (1,025 x 25)</code></pre>
+<p>At these rates the base keeps growing until new customers equal churned customers. That happens when the base reaches 80 / 3% = about 2,667. Show the user this ceiling; it often surprises people who assumed growth would continue.</p>
+<h2 id="sanity-checks-before-handing-over">Sanity checks before handing over</h2>
+<ul><li>Compare forecast growth with past growth. If the forecast is far above history, ask what changes: new product, new market, more sales staff. Each answer should be an explicit driver.</li><li>Check capacity: sales staff needed for the new-customer numbers, stock needed for the units, seats or rooms needed for the bookings.</li><li>Check implied share of the reachable market, using a market size the user sources.</li><li>Check revenue per employee and average deal size against the past.</li><li>Look at the first forecast period next to the last actual period. A jump at the boundary usually means a driver is mis-set.</li></ul>
+<h2 id="ask-the-user">Ask the user</h2>
+<p>Driver values are business judgements. Propose a method, show where each starting value came from (history, a contract, a sales plan), and ask the user to set or confirm every input. Mark any input that is the agent's placeholder so it cannot be mistaken for the user's view.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill revenue-driver-model</code></pre><p>Or copy the <code>skills/revenue-driver-model</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#pick-the-driver-shape">Pick the driver shape</a></li><li><a href="#the-subscription-build-step-by-step">The subscription build, step by step</a></li><li><a href="#price-mix-and-seasonality">Price, mix and seasonality</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#sanity-checks-before-handing-over">Sanity checks before handing over</a></li><li><a href="#ask-the-user">Ask the user</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

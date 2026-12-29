@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Review Checklist: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Reviews a financial model built by someone else, in a fixed order from purpose and structure to integrity checks, formula consistency, hardcodes, timing,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/model-review-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Model Review Checklist: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Reviews a financial model built by someone else, in a fixed order from purpose and structure to integrity checks, formula consistency, hardcodes, timing, signs, assumptions and outputs, and records...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/model-review-checklist/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Model Review Checklist","name":"Model Review Checklist","description":"Reviews a financial model built by someone else, in a fixed order from purpose and structure to integrity checks, formula consistency, hardcodes, timing, signs, assumptions and outputs, and records each finding with location, impact and severity in an issue log without silently changing the file. Use when someone asks \"review my financial model\", \"check this spreadsheet for errors\", \"model audit\", \"sanity check the forecast\", \"is this model right\", or before a model goes to a board, lender or investor.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/model-review-checklist/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"model review checklist, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/model-review-checklist/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Model Review Checklist","item":"https://asimcreative.github.io/financial-modeling-skills/skill/model-review-checklist/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Model Review Checklist</nav>
+<h1>Model Review Checklist</h1>
+<p>Reviews a financial model built by someone else, in a fixed order from purpose and structure to integrity checks, formula consistency, hardcodes, timing, signs, assumptions and outputs, and records each finding with location, impact and severity in an issue log without silently changing the file. Use when someone asks &quot;review my financial model&quot;, &quot;check this spreadsheet for errors&quot;, &quot;model audit&quot;, &quot;sanity check the forecast&quot;, &quot;is this model right&quot;, or before a model goes to a board, lender or investor.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/model-review-checklist/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Spreadsheet errors are common and often invisible from the outputs. A review finds them by working through the model in a set order, so nothing depends on the reviewer's mood. The reviewer reports; the model owner fixes. The agent does not edit the user's file during a review unless the user asks for a specific fix.</p>
+<p>Use the full checklist in <a href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/model-review-checklist/checklist.md">checklist.md</a> and record findings with the log format below.</p>
+<h2 id="before-opening-a-single-formula">Before opening a single formula</h2>
+<p>Ask the user:</p>
+<ul><li>What decision does the model support, and which outputs matter most?</li><li>Which version is under review, and what changed since the last review?</li><li>How deep should the review go: a quick sense check of outputs, a review of logic and key formulas, or a full cell-by-cell check of every unique formula?</li><li>Is there a deadline, and who will fix the findings?</li></ul>
+<p>Agree on scope in writing. A &quot;quick look&quot; that finds a material error still needs a full report of that error.</p>
+<h2 id="review-order">Review order</h2>
+<p>Work top-down. Each stage can stop the review if it fails badly.</p>
+<ol><li><strong>Map.</strong> List sheets, their roles and the flow between them. Note links to external files, hidden sheets, hidden rows and columns, macros and named ranges.</li><li><strong>Integrity.</strong> Balance check, cash check, master check. If the model has no checks, that is itself a finding. Switch through every scenario and confirm checks pass in each.</li><li><strong>Formula consistency.</strong> Along each row, the formula should be the same in every period column. Showing formulas (formula view), or using an inconsistency or audit tool if the software has one, makes breaks visible. Any column that differs needs a reason.</li><li><strong>Hardcodes.</strong> Typed numbers inside formulas, typed numbers in calculation rows, and plugs. Each is either moved to inputs or justified.</li><li><strong>Timing.</strong> Timeline is built once; flags switch at the right dates; annual and monthly conversions are right; first forecast period links to last actual.</li><li><strong>Signs and units.</strong> Consistent sign convention; percentages entered as percentages; thousands versus units; currency labels.</li><li><strong>Logic of each schedule.</strong> Revenue, costs, working capital, fixed assets, debt, tax, equity. Trace one period by hand for each.</li><li><strong>Assumptions.</strong> Compare each key input with history and with external evidence the user provides. Flag inputs with no source.</li><li><strong>Outputs.</strong> Do totals add up? Do charts read the right ranges? Is the live scenario labelled? Do key ratios make sense against history?</li><li><strong>Stress.</strong> Move key inputs to extreme values and confirm the model behaves: no error values, no negative balances that should not exist, checks still passing.</li></ol>
+<h2 id="trace-one-period-by-hand">Trace one period by hand</h2>
+<p>For the first forecast period, rebuild each statement's key lines with a calculator or a separate sheet from the inputs. If the hand result and the model differ, the model is wrong or the reviewer misunderstands it; either way it is a finding. This one step catches errors that every automated check misses.</p>
+<h2 id="issue-log-format">Issue log format</h2>
+<pre><code class="language-text">ID | Sheet!Cell or row | Finding | Impact on key output | Severity | Suggested fix | Owner | Status</code></pre>
+<p>Severity scale, agreed with the user:</p>
+<ul><li><strong>High</strong>: changes a key output enough to change the decision, or breaks integrity (balance, cash).</li><li><strong>Medium</strong>: wrong but small in effect today, or likely to break when inputs change.</li><li><strong>Low</strong>: presentation, labels, style, maintainability.</li></ul>
+<p>Quantify impact where possible: &quot;year-two closing cash overstated by about X&quot;, not &quot;cash may be wrong&quot;. Run the fix on a copy to measure it if the user allows.</p>
+<h2 id="reviewer-traps">Reviewer traps</h2>
+<ul><li><strong>Reviewing outputs only.</strong> Plausible numbers can come from wrong formulas.</li><li><strong>Fixing as you go.</strong> It mixes the reviewer's changes with the owner's model, so nobody knows what was wrong. Log first, fix later, with the owner's OK.</li><li><strong>Ignoring the inputs.</strong> A mechanically perfect model built on an assumption no one can support is still a bad model. Flag it, while respecting that assumptions are the owner's call.</li><li><strong>Stopping at the first big error.</strong> One error found makes others more likely, not less.</li></ul>
+<h2 id="closing-the-review">Closing the review</h2>
+<p>Give the user the issue log, a short summary of the most important findings and their impact, and a list of what was not reviewed. Ask them to confirm which fixes they want before anyone edits the model, then re-check each fixed item.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill model-review-checklist</code></pre><p>Or copy the <code>skills/model-review-checklist</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#before-opening-a-single-formula">Before opening a single formula</a></li><li><a href="#review-order">Review order</a></li><li><a href="#trace-one-period-by-hand">Trace one period by hand</a></li><li><a href="#issue-log-format">Issue log format</a></li><li><a href="#reviewer-traps">Reviewer traps</a></li><li><a href="#closing-the-review">Closing the review</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Check Debugging: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/balance-check-debugging/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Balance Check Debugging: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and testing each balance sheet movement against its...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/balance-check-debugging/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Balance Check Debugging","name":"Balance Check Debugging","description":"Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and testing each balance sheet movement against its cash flow line until the missing or wrong link is found, without plugging cash. Use when someone says \"my balance sheet doesn't balance\", \"balance check is not zero\", \"assets don't equal liabilities plus equity\", \"the model is out by a small amount\", or \"the difference grows every year\".","url":"https://asimcreative.github.io/financial-modeling-skills/skill/balance-check-debugging/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"balance check debugging, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/balance-check-debugging/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Balance Check Debugging","item":"https://asimcreative.github.io/financial-modeling-skills/skill/balance-check-debugging/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Balance Check Debugging</nav>
+<h1>Balance Check Debugging</h1>
+<p>Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and testing each balance sheet movement against its cash flow line until the missing or wrong link is found, without plugging cash. Use when someone says &quot;my balance sheet doesn't balance&quot;, &quot;balance check is not zero&quot;, &quot;assets don't equal liabilities plus equity&quot;, &quot;the model is out by a small amount&quot;, or &quot;the difference grows every year&quot;.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/balance-check-debugging/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>An unbalanced balance sheet is a symptom with only a few causes. Searching row by row is slow. Reading the shape of the difference first usually points to the cause in minutes. The goal is to fix the link, never to hide the gap.</p>
+<h2 id="first-protect-the-file">First, protect the file</h2>
+<p>Work on a copy. Ask the user before changing their model. Note the current difference in each period so you can see whether each fix helped.</p>
+<p>Turn off iterative calculation (or flip the circuit breaker) if the model has an interest loop. A circular reference can spread a small error into every period and make the pattern unreadable. Re-enable it only after the balance is fixed.</p>
+<h2 id="read-the-pattern">Read the pattern</h2>
+<p>Write down the difference per period and look at it.</p>
+<div class="table"><table><thead><tr><th>Pattern</th><th>Likely cause</th></tr></thead><tbody><tr><td>Out in the first actual period</td><td>Historical data entry or mapping; the source itself, if it was copied by hand</td></tr><tr><td>Zero in actuals, out from the first forecast period, same amount every period</td><td>An opening balance typed or linked to the wrong cell; a one-time item booked on one side only</td></tr><tr><td>Growing steadily each period</td><td>A recurring flow on one side only: a balance sheet line whose change is missing from the cash flow, or an income statement item that does not reach retained earnings</td></tr><tr><td>Equal to twice a known number</td><td>A sign error: something added instead of subtracted</td></tr><tr><td>Equal to a known number</td><td>That number is missing from one side. Search the model for it</td></tr><tr><td>Flickers or changes when you recalculate</td><td>Circularity or a volatile function</td></tr><tr><td>Out only in some periods</td><td>A flag or a date condition, such as a dividend or a loan event in that period</td></tr><tr><td>Tiny, like 0.0001</td><td>Floating point rounding; set a tolerance in the check</td></tr></tbody></table></div>
+<p>Also compare the difference with the change in each balance sheet line between the last good period and the first bad one. A match is often the answer.</p>
+<h2 id="the-movement-test">The movement test</h2>
+<p>This test checks every balance sheet line against the cash flow in the first bad period.</p>
+<pre><code class="language-text">For each balance sheet line except cash:
+  implied cash  = -(closing - opening)  for an asset
+                = +(closing - opening)  for a liability or equity line
+  shown cash    = sum of the cash flow lines that belong to it
+                  (fixed assets: depreciation added back - capex + disposal proceeds,
+                   adjusted for any gain or loss;
+                   retained earnings: net income - dividends paid)
+  gap           = implied cash - shown cash</code></pre>
+<p>Lay it out as a table on a spare sheet. The gaps add up to the balance difference. Movements that never touch cash, such as a dividend declared but not yet paid, show equal and opposite gaps on two lines (here retained earnings and dividends payable). Pairs that cancel are fine. A gap with no partner is the break.</p>
+<h2 id="usual-suspects-in-order-of-how-often-they-bite">Usual suspects, in order of how often they bite</h2>
+<ol><li>A balance sheet line added late, with no cash flow line.</li><li>A working capital change with the wrong sign.</li><li>Retained earnings not linked to net income, or linked to a subtotal before tax or interest.</li><li>Disposals: proceeds in investing, but the net book value not removed from assets, or the gain counted twice.</li><li>Debt fees or capitalised interest that change the debt balance without passing through the cash flow or the income statement.</li><li>Tax: charge on the income statement, payment in the cash flow, but no tax payable roll-forward.</li><li>Opening balances for the first forecast period linked to the wrong column.</li><li>Rows that do not sum: a subtotal that misses a new line inserted below it.</li><li>Foreign currency: balances translated at one rate and flows at another, with no translation difference line in equity.</li></ol>
+<h2 id="fix-properly">Fix properly</h2>
+<ul><li>Repair the link at its source. Do not add a &quot;balancing item&quot; row, and do not set cash as the difference.</li><li>After each fix, recalculate and record the new difference. If it changed but did not reach zero, there is more than one error; continue with the new pattern.</li><li>When it balances, check that it still balances in every scenario and in the sensitivity runs. A link that only works in the base case is still broken.</li><li>Add a check row for the error type found, so it is caught next time.</li></ul>
+<h2 id="explain-the-fix-to-the-user">Explain the fix to the user</h2>
+<p>Report each cause found, the cell or row changed, the before and after difference, and any judgement call (for example, where a foreign exchange difference was booked). Ask the user to confirm accounting treatments that depend on their policies.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill balance-check-debugging</code></pre><p>Or copy the <code>skills/balance-check-debugging</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#first-protect-the-file">First, protect the file</a></li><li><a href="#read-the-pattern">Read the pattern</a></li><li><a href="#the-movement-test">The movement test</a></li><li><a href="#usual-suspects-in-order-of-how-often-they-bite">Usual suspects, in order of how often they bite</a></li><li><a href="#fix-properly">Fix properly</a></li><li><a href="#explain-the-fix-to-the-user">Explain the fix to the user</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

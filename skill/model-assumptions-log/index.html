@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Assumptions Log: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/model-assumptions-log/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Model Assumptions Log: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence level and sensitivity note, and every change...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/model-assumptions-log/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Model Assumptions Log","name":"Model Assumptions Log","description":"Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence level and sensitivity note, and every change is recorded with who made it and why. Use when someone asks \"document my model assumptions\", \"assumptions sheet\", \"where did this number come from\", \"audit trail for the forecast\", \"handover notes for a model\", or before sending a model to investors, lenders or a new owner.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/model-assumptions-log/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"model assumptions log, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/model-assumptions-log/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Model Assumptions Log","item":"https://asimcreative.github.io/financial-modeling-skills/skill/model-assumptions-log/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Model Assumptions Log</nav>
+<h1>Model Assumptions Log</h1>
+<p>Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence level and sensitivity note, and every change is recorded with who made it and why. Use when someone asks &quot;document my model assumptions&quot;, &quot;assumptions sheet&quot;, &quot;where did this number come from&quot;, &quot;audit trail for the forecast&quot;, &quot;handover notes for a model&quot;, or before sending a model to investors, lenders or a new owner.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/model-assumptions-log/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Six months after a model is built, nobody remembers why churn was 3% or where the rent figure came from. A reader who cannot trace an input will either distrust the whole model or, worse, trust a number nobody can defend. An assumptions log fixes both, and it makes updating the model much faster.</p>
+<h2 id="what-to-record-for-each-input">What to record for each input</h2>
+<p>Keep the log next to the inputs, ideally on the same sheet, one row per key assumption.</p>
+<div class="table"><table><thead><tr><th>Field</th><th>What goes in it</th></tr></thead><tbody><tr><td>ID</td><td>Short code used in notes and the change log, such as REV-03</td></tr><tr><td>Description</td><td>Plain words: &quot;Monthly churn of paying customers&quot;</td></tr><tr><td>Value and unit</td><td>The live value, linked to the input cell, with its unit</td></tr><tr><td>Basis</td><td>How the value was set: history average, contract, quote, management target, agent placeholder</td></tr><tr><td>Source</td><td>Document, report or person, with enough detail to find it again</td></tr><tr><td>As of</td><td>Date the source was current</td></tr><tr><td>Owner</td><td>Person who answers for the number and updates it</td></tr><tr><td>Confidence</td><td>High, medium or low, with one line on why</td></tr><tr><td>Sensitivity</td><td>How much a reasonable change moves the key output, from the sensitivity work</td></tr><tr><td>Review</td><td>When it should next be checked, or the event that triggers a check</td></tr></tbody></table></div>
+<p>Link the value column to the input cell, not the other way round. The input cell stays the single source of truth; the log just reads it, so it never drifts.</p>
+<h2 id="grading-the-basis-honestly">Grading the basis honestly</h2>
+<p>Not all sources are equal. Writing the basis down stops a hope from being read as a fact.</p>
+<ul><li><strong>Contracted</strong>: a signed contract, a loan agreement, a lease. Strongest.</li><li><strong>Observed</strong>: computed from the company's own history. Strong, if the future resembles the past.</li><li><strong>Quoted</strong>: a supplier or adviser quote, or a published rate from an official body. Note the date; quotes expire.</li><li><strong>Benchmarked</strong>: an external comparison. Note how comparable it really is.</li><li><strong>Target</strong>: what management plans or hopes. Label it as a target. Readers deserve to know.</li><li><strong>Placeholder</strong>: set by the agent or analyst only to make the model run. Must be replaced or confirmed by the user before the model is used.</li></ul>
+<p>Any placeholder still in the log when the model is shared is a problem. Show a count of placeholders on the checks sheet.</p>
+<h2 id="regulated-and-changing-numbers">Regulated and changing numbers</h2>
+<p>Tax rates, payroll charges, minimum wages, interest base rates, exchange rates and similar values change over time and differ by country. For each:</p>
+<ul><li>Record the official source and the date it was read.</li><li>Ask the user which country and which rules apply.</li><li>Set a review date. Many of these change at a fiscal year start or on a published date.</li></ul>
+<p>Never fill such a value from memory, even as a placeholder, without labelling it clearly and telling the user to confirm it with the official source or their adviser.</p>
+<h2 id="the-change-log">The change log</h2>
+<p>On the cover sheet or the log sheet, one row per change:</p>
+<pre><code class="language-text">Date | Version | ID changed | Old value | New value | Changed by | Reason | Approved by</code></pre>
+<p>Rules that keep it useful:</p>
+<ul><li>Every change to a key input gets a row, even small ones.</li><li>The reason says why, not what: &quot;Q3 actual churn came in higher&quot;, not &quot;updated churn&quot;.</li><li>When outputs that people have already seen change, note the size of the change in the key output.</li></ul>
+<h2 id="building-a-log-for-an-existing-model">Building a log for an existing model</h2>
+<ol><li>List every input cell. If inputs are scattered, this is also the moment to note where they are; propose moving them only with the user's agreement.</li><li>For each input, ask the user or the model owner the basis and source. Record &quot;unknown&quot; where nobody knows; that is useful information.</li><li>Rank inputs by sensitivity and spend most effort sourcing the top ten.</li><li>Mark anything the agent inferred as a placeholder.</li><li>Share the log with the user for review before it is treated as final.</li></ol>
+<h2 id="handover">Handover</h2>
+<p>When a model changes hands, the log plus a short note is the handover pack. The note covers how to roll the model forward a period, which inputs need updating each month or quarter, the known weak spots, and the open questions. Ask the user who the new owner is and whether any sensitive inputs, such as salaries, should be removed or aggregated before the file is passed on.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill model-assumptions-log</code></pre><p>Or copy the <code>skills/model-assumptions-log</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#what-to-record-for-each-input">What to record for each input</a></li><li><a href="#grading-the-basis-honestly">Grading the basis honestly</a></li><li><a href="#regulated-and-changing-numbers">Regulated and changing numbers</a></li><li><a href="#the-change-log">The change log</a></li><li><a href="#building-a-log-for-an-existing-model">Building a log for an existing model</a></li><li><a href="#handover">Handover</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

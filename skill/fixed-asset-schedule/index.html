@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed Asset Schedule: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Builds the capital expenditure, depreciation and amortisation schedule for a model, with a roll-forward of asset balances, depreciation by asset class and by...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/fixed-asset-schedule/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Fixed Asset Schedule: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Builds the capital expenditure, depreciation and amortisation schedule for a model, with a roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/fixed-asset-schedule/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Fixed Asset Schedule","name":"Fixed Asset Schedule","description":"Builds the capital expenditure, depreciation and amortisation schedule for a model, with a roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing asset base, disposals, and a separate note on tax depreciation. Use when someone asks \"how do I model capex\", \"depreciation schedule\", \"depreciation waterfall\", \"PP&E roll-forward\", \"maintenance vs growth capex\", or when depreciation in a model is a flat percent of revenue.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/fixed-asset-schedule/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"fixed asset schedule, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/fixed-asset-schedule/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Fixed Asset Schedule","item":"https://asimcreative.github.io/financial-modeling-skills/skill/fixed-asset-schedule/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Fixed Asset Schedule</nav>
+<h1>Fixed Asset Schedule</h1>
+<p>Builds the capital expenditure, depreciation and amortisation schedule for a model, with a roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing asset base, disposals, and a separate note on tax depreciation. Use when someone asks &quot;how do I model capex&quot;, &quot;depreciation schedule&quot;, &quot;depreciation waterfall&quot;, &quot;PP&amp;E roll-forward&quot;, &quot;maintenance vs growth capex&quot;, or when depreciation in a model is a flat percent of revenue.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/fixed-asset-schedule/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Capex is cash out now; depreciation spreads the cost over the years the asset is used. A model needs both, and they must agree: an asset cannot be depreciated past its cost, and new capex must start depreciating when it comes into use. This skill builds the schedule that keeps them consistent.</p>
+<h2 id="information-to-ask-for">Information to ask for</h2>
+<ul><li>The fixed asset register, or at least gross cost and accumulated depreciation by asset class at the last balance sheet date.</li><li>The accounting policy for each class: method and useful life. These are in the notes to the accounts. Ask the user; do not assume lives.</li><li>Planned capex by class and timing: new sites, machines, vehicles, software builds.</li><li>Whether any capitalised development costs or acquired intangibles exist, and their amortisation policy.</li><li>Whether leased assets sit on the balance sheet. Lease accounting differs by accounting standard; confirm the user's standard and treat leases in a separate schedule if they are material.</li></ul>
+<h2 id="the-roll-forward">The roll-forward</h2>
+<p>For each asset class, one block:</p>
+<pre><code class="language-text">Opening net book value
++ Capex (additions)
+- Depreciation
+- Net book value of disposals
+= Closing net book value</code></pre>
+<p>Closing net book value links to the balance sheet. Capex goes to investing cash flow. Depreciation goes to the income statement and is added back in operating cash flow. Proceeds from disposals go to investing cash flow; the difference from net book value is a gain or loss on the income statement.</p>
+<h2 id="depreciation-by-year-of-purchase">Depreciation by year of purchase</h2>
+<p>Straight-line depreciation is simple per asset, but in a model the clean way is a waterfall: one row for each period's capex, each depreciating across the following periods.</p>
+<pre><code class="language-text">For capex made in period v, depreciation in period t:
+  = capex_v / life_in_periods     if v &lt; t &lt;= v + life_in_periods
+  = 0                             otherwise
+Total depreciation in t = sum over all v</code></pre>
+<p>The formula above charges nothing in the purchase period and starts the next period. Choose a convention for the purchase period and write it on the inputs sheet: a full period, half a period (often used for annual models), or none. If a half period is charged at the start, a half period is also due after the last full period. Whatever is chosen, the total over the asset's life must equal cost less any residual value. Add a check for that.</p>
+<p>For a declining-balance method, depreciation = rate x opening net book value of that vintage, with a switch to straight line or a floor as the policy states.</p>
+<h2 id="the-existing-asset-base">The existing asset base</h2>
+<p>Assets owned at the start of the forecast keep depreciating until they are fully written off. Do not apply the new-capex life to the whole opening balance in year one. Options, from best to simplest:</p>
+<ol><li>Run the register forward asset by asset, if the user can share it.</li><li>Estimate remaining life by class: remaining net book value / current annual depreciation gives a rough number of years left.</li><li>Continue the last actual depreciation charge, capped so total depreciation cannot exceed the opening net book value.</li></ol>
+<p>Option 3 is a rough fallback. Say so if it is used.</p>
+<h2 id="maintenance-and-growth-capex">Maintenance and growth capex</h2>
+<p>Split planned spend in two.</p>
+<ul><li><strong>Maintenance capex</strong> keeps current capacity running. Over long periods it tends to be in the region of depreciation for a stable business, adjusted for inflation since assets were bought. Use history and the user's knowledge to set it; a stable business spending far less than depreciation for years is probably deferring repairs.</li><li><strong>Growth capex</strong> adds capacity: new sites, new lines. Link it to the revenue drivers. If the revenue model adds three stores, the capex model must buy three stores.</li></ul>
+<p>Capex as a flat percent of revenue is a last resort for a long-horizon valuation model. Even then, check it against history and against depreciation.</p>
+<h2 id="tax-depreciation-is-different">Tax depreciation is different</h2>
+<p>Tax rules usually set their own deduction rates for assets, often called capital allowances or tax depreciation, and they differ by country, asset type and year. Some regimes allow large first-year deductions. If tax matters to the decision, keep a separate tax schedule and compute deferred tax only if the user needs it. Take rates from the tax authority's published guidance or the user's tax adviser, never from memory, and label the source and date.</p>
+<h2 id="checks">Checks</h2>
+<ul><li>Closing net book value is never negative for any class.</li><li>Cumulative depreciation per vintage never exceeds its cost less residual value.</li><li>Capex in the cash flow equals additions in the schedule, adjusted if some capex is unpaid at period end (capex creditors).</li><li>Depreciation in the first forecast year is close to the last actual year unless large capex or disposals explain the move.</li><li>Depreciation as a share of net book value is stable or moves for a reason.</li></ul>
+<h2 id="present-it">Present it</h2>
+<p>Show capex by class and type per year, depreciation, and closing net book value, next to the last two actual years. Mark the useful lives and the capex plan as user inputs to be confirmed.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill fixed-asset-schedule</code></pre><p>Or copy the <code>skills/fixed-asset-schedule</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#information-to-ask-for">Information to ask for</a></li><li><a href="#the-roll-forward">The roll-forward</a></li><li><a href="#depreciation-by-year-of-purchase">Depreciation by year of purchase</a></li><li><a href="#the-existing-asset-base">The existing asset base</a></li><li><a href="#maintenance-and-growth-capex">Maintenance and growth capex</a></li><li><a href="#tax-depreciation-is-different">Tax depreciation is different</a></li><li><a href="#checks">Checks</a></li><li><a href="#present-it">Present it</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario Switch Setup: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Adds named scenarios such as base, upside and downside to a financial model with one selector cell, a scenario input block, coherent cases built from linked...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/scenario-switch-setup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Scenario Switch Setup: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Adds named scenarios such as base, upside and downside to a financial model with one selector cell, a scenario input block, coherent cases built from linked driver changes, a live-case label on every...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/scenario-switch-setup/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Scenario Switch Setup","name":"Scenario Switch Setup","description":"Adds named scenarios such as base, upside and downside to a financial model with one selector cell, a scenario input block, coherent cases built from linked driver changes, a live-case label on every output and a results table that compares cases without stale pasted values. Use when someone asks \"add scenarios to my model\", \"best case worst case\", \"downside case for the bank\", \"scenario manager\", \"how do I switch between cases\", or \"what happens to cash if sales fall\".","url":"https://asimcreative.github.io/financial-modeling-skills/skill/scenario-switch-setup/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"scenario switch setup, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/scenario-switch-setup/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Scenario Switch Setup","item":"https://asimcreative.github.io/financial-modeling-skills/skill/scenario-switch-setup/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Scenario Switch Setup</nav>
+<h1>Scenario Switch Setup</h1>
+<p>Adds named scenarios such as base, upside and downside to a financial model with one selector cell, a scenario input block, coherent cases built from linked driver changes, a live-case label on every output and a results table that compares cases without stale pasted values. Use when someone asks &quot;add scenarios to my model&quot;, &quot;best case worst case&quot;, &quot;downside case for the bank&quot;, &quot;scenario manager&quot;, &quot;how do I switch between cases&quot;, or &quot;what happens to cash if sales fall&quot;.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/scenario-switch-setup/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Scenarios answer &quot;what if the story is different&quot;, not &quot;what if one number moves&quot;. A downside case is a coherent alternative future: sales slower, prices under pressure, customers paying later, hiring delayed. This skill wires such cases into a model so one cell switches all of them, and the outputs always say which case is showing.</p>
+<h2 id="design-the-cases-with-the-user-first">Design the cases with the user first</h2>
+<p>Before building, agree on a short description of each case in plain words. Ask the user what they fear and what they hope, and which drivers would move together.</p>
+<pre><code class="language-text">Case        Story                                              Drivers that change
+Base        Plan as approved                                   none
+Downside    Slower sign-ups, one key customer lost, later pay  new customers, churn, receivable days
+Upside      Second product launches on time                    launch date, units, marketing spend
+Stress      Lender's case or the user's &quot;survive this&quot; case    as the lender or user defines it</code></pre>
+<p>Three to five cases is usually enough. Each needs a reason a reader would accept. A &quot;worst case&quot; where every driver is at its worst at once is very unlikely and rarely useful for decisions; a plausible bad case is.</p>
+<p>Ask whether a lender or investor has its own required case. If so, use their definitions exactly.</p>
+<h2 id="wire-the-switch">Wire the switch</h2>
+<ol><li>One selector cell on the inputs sheet, holding a case number or name, with data validation so only valid values can be typed.</li><li>A scenario block: each scenario driver on one row, one column per case, and a live column that picks the active value.</li></ol>
+<pre><code class="language-text">Driver               Unit   Live   Base   Downside   Upside   Source / note
+New customers / mo   #      =pick  80     60         95       sales plan v3
+Monthly churn        %      =pick  3.0%   4.0%       2.5%     last 12 months avg
+Receivable days      days   =pick  45     60         45       aged debtors report
+Launch month         date   =pick  Jun    Sep        Apr      product roadmap
+
+pick = INDEX(Base:Upside columns, case number)  or CHOOSE(case number, ...)</code></pre>
+<p>The numbers above are hypothetical layout examples. Every calculation in the model links to the live column only, never to a case column directly.</p>
+<ol><li>Show the live case name in the header of every output sheet and chart title, next to the master check. Printed pages without a case label get misread.</li></ol>
+<h2 id="what-belongs-in-scenarios">What belongs in scenarios</h2>
+<ul><li>Put drivers in the scenario block, not results. A scenario that overrides revenue directly breaks the link between customers, cash and headcount.</li><li>Keep the list short. Ten to twenty scenario drivers is typical; the rest stay as single inputs.</li><li>Timing drivers (launch dates, hiring start dates, a loan drawdown date) are often more important than levels. Include them.</li><li>Management responses belong in the case if they would really happen: a downside where the company keeps hiring at plan overstates the loss. Make the response its own driver so its effect is visible.</li></ul>
+<h2 id="compare-cases-without-stale-values">Compare cases without stale values</h2>
+<p>A summary table that shows every case side by side is the most read page in the model. Options:</p>
+<ul><li><strong>Data table on the selector cell.</strong> A one-way data table with the case number as the input gives live results for each case. In the common spreadsheet programs the input cell must sit on the same sheet as the table, so the selector may need to live on the summary sheet. It recalculates with the model, so it stays current. It can slow large files; calculation set to &quot;automatic except tables&quot; helps, but then the user must recalculate before reading.</li><li><strong>Macro that loops through cases and pastes values</strong>, with a timestamp and the model version stamped next to the results. Mark the table as a snapshot.</li><li><strong>Manual copy-paste</strong> only for small models, and only with a date stamp.</li></ul>
+<p>Pasted values go stale as soon as an input changes. Any snapshot table must carry the date and version it was taken from.</p>
+<h2 id="reverse-questions">Reverse questions</h2>
+<p>Often more useful than a third case: what has to happen for something bad to occur?</p>
+<ul><li>Breakeven: what level of new customers makes cash flow zero?</li><li>Runway: in the downside, which month does cash fall below the minimum?</li><li>Covenant: how far can EBITDA fall before the lender test fails?</li></ul>
+<p>Use goal seek or a simple search over the driver, and state the result as a threshold the user can watch in real life.</p>
+<h2 id="checks">Checks</h2>
+<ul><li>Switch to each case: the balance check and master check pass in all of them.</li><li>Base case outputs match the version the user signed off before scenarios were added.</li><li>No formula links to a case column directly. Search formulas for references to those columns.</li><li>Probabilities: if the user wants to weight cases into one expected number, explain that this hides the spread that scenarios exist to show, and show both.</li></ul>
+<h2 id="before-sharing">Before sharing</h2>
+<p>Ask the user to approve each case's story and driver values. A scenario labelled &quot;downside&quot; sends a message to its readers; the user decides how cases are named and who sees them.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill scenario-switch-setup</code></pre><p>Or copy the <code>skills/scenario-switch-setup</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#design-the-cases-with-the-user-first">Design the cases with the user first</a></li><li><a href="#wire-the-switch">Wire the switch</a></li><li><a href="#what-belongs-in-scenarios">What belongs in scenarios</a></li><li><a href="#compare-cases-without-stale-values">Compare cases without stale values</a></li><li><a href="#reverse-questions">Reverse questions</a></li><li><a href="#checks">Checks</a></li><li><a href="#before-sharing">Before sharing</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

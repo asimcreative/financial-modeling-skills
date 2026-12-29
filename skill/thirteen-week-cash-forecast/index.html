@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirteen-Week Cash Forecast: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Builds a weekly direct cash forecast for about thirteen weeks from real receipts and payments, with customer collections by expected date, payroll and tax...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/thirteen-week-cash-forecast/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Thirteen-Week Cash Forecast: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Builds a weekly direct cash forecast for about thirteen weeks from real receipts and payments, with customer collections by expected date, payroll and tax dates, supplier runs, debt service, minimum...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/thirteen-week-cash-forecast/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Thirteen-Week Cash Forecast","name":"Thirteen-Week Cash Forecast","description":"Builds a weekly direct cash forecast for about thirteen weeks from real receipts and payments, with customer collections by expected date, payroll and tax dates, supplier runs, debt service, minimum cash and facility headroom, and a weekly roll that compares forecast with actual. Use when someone asks for a \"13 week cash flow\", \"weekly cash forecast\", \"short-term cash forecast\", \"will we make payroll\", \"cash crunch plan\", or a lender or adviser has asked for a rolling cash forecast.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/thirteen-week-cash-forecast/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"thirteen week cash forecast, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/thirteen-week-cash-forecast/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Thirteen-Week Cash Forecast","item":"https://asimcreative.github.io/financial-modeling-skills/skill/thirteen-week-cash-forecast/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Thirteen-Week Cash Forecast</nav>
+<h1>Thirteen-Week Cash Forecast</h1>
+<p>Builds a weekly direct cash forecast for about thirteen weeks from real receipts and payments, with customer collections by expected date, payroll and tax dates, supplier runs, debt service, minimum cash and facility headroom, and a weekly roll that compares forecast with actual. Use when someone asks for a &quot;13 week cash flow&quot;, &quot;weekly cash forecast&quot;, &quot;short-term cash forecast&quot;, &quot;will we make payroll&quot;, &quot;cash crunch plan&quot;, or a lender or adviser has asked for a rolling cash forecast.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/thirteen-week-cash-forecast/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>A three-statement model shows where the business is heading over years. A thirteen-week forecast shows whether it can pay its bills next Friday. It is built from expected receipts and payments, not from profit, and it is checked against actual bank balances every week. When cash is tight, it is the most important spreadsheet in the company.</p>
+<h2 id="what-to-gather">What to gather</h2>
+<p>Ask the user for:</p>
+<ul><li>Opening bank balances for every account, on a stated date, and any facility limits and current drawings.</li><li>Aged receivables: who owes what and since when, plus the expected payment date for large items from whoever manages collections.</li><li>Aged payables and the supplier payment run schedule.</li><li>Payroll dates, amounts and the dates payroll taxes and contributions are due.</li><li>Rent, loan payments, leases, insurance, subscriptions and other fixed payment dates.</li><li>Tax payment dates for sales tax, income tax instalments and other filings. These differ by country and business; take them from the tax authority's calendar or the user's accountant.</li><li>Known one-off items: capex, deposits, legal costs, owner drawings, grants, asset sales.</li></ul>
+<h2 id="layout">Layout</h2>
+<p>One column per week, with a defined week-ending day. Rows grouped as:</p>
+<pre><code class="language-text">Opening cash
+Receipts
+  Customer collections (by major customer, then &quot;other&quot;)
+  Other receipts (grants, asset sales, tax refunds, funding)
+Payments
+  Payroll (net pay)
+  Payroll taxes and contributions
+  Suppliers (by key supplier, then &quot;other&quot;)
+  Rent and premises
+  Tax payments
+  Debt service (interest, principal)
+  Capex and one-offs
+Net cash flow
+Closing cash = opening + receipts - payments
+Facility available = limit - drawn
+Liquidity headroom = closing cash + facility available - minimum cash</code></pre>
+<p>The minimum cash level is the user's decision: enough to cover timing slips and a payroll. Ask for it.</p>
+<h2 id="collections-the-hardest-row">Collections: the hardest row</h2>
+<ul><li>Forecast large customers one by one, using their actual payment behaviour, not the invoice terms. A customer on 30-day terms who pays in 50 days should be forecast at 50.</li><li>Forecast new sales for the weeks ahead with a collection lag from the sales forecast, kept separate from collecting old invoices.</li><li>Treat overdue and disputed invoices with caution. Leave them out of the base forecast, or show them on a separate &quot;upside&quot; row, unless the user has a firm payment date.</li></ul>
+<h2 id="payments-the-forgotten-ones">Payments: the forgotten ones</h2>
+<p>The items most often missed are lumpy: quarterly sales tax, annual insurance, bonus payments, months with an extra payroll run (five weekly runs, or three fortnightly runs), loan payments that are not monthly, and payments that fall on a weekend or holiday and move to the next working day. Walk through the calendar week by week with the user.</p>
+<h2 id="the-weekly-roll">The weekly roll</h2>
+<p>Every week:</p>
+<ol><li>Replace the past week's forecast with actual bank movements.</li><li>Compare actual against forecast for each row and record the variance and its reason.</li><li>Add a new week at the end, so the horizon stays at thirteen weeks.</li><li>Update collection dates and payment plans with what was learned.</li></ol>
+<p>Track forecast accuracy over time. If collections are always late against forecast, the forecast method needs to change, not just the numbers.</p>
+<h2 id="link-to-the-longer-model">Link to the longer model</h2>
+<p>The direct forecast and the three-statement model should tell the same story. Each month, compare the sum of weekly flows with the month's cash movement in the integrated model and explain differences. Large gaps usually come from working capital assumptions in the longer model.</p>
+<h2 id="when-headroom-runs-short">When headroom runs short</h2>
+<p>If the forecast shows liquidity headroom below zero in any week, tell the user plainly and early, with the week and the size of the gap. Possible responses include chasing specific receivables, timing discretionary payments, talking to the lender about the facility, and seeking new funding. These are the user's decisions, and some, such as delaying statutory payments or wages, can carry legal consequences that depend on the country. Suggest the user takes advice from their accountant or an insolvency or restructuring professional if a shortfall looks likely. The agent must not contact customers, suppliers, lenders or tax authorities, or move money, on the user's behalf without the user's explicit approval.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill thirteen-week-cash-forecast</code></pre><p>Or copy the <code>skills/thirteen-week-cash-forecast</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#what-to-gather">What to gather</a></li><li><a href="#layout">Layout</a></li><li><a href="#collections-the-hardest-row">Collections: the hardest row</a></li><li><a href="#payments-the-forgotten-ones">Payments: the forgotten ones</a></li><li><a href="#the-weekly-roll">The weekly roll</a></li><li><a href="#link-to-the-longer-model">Link to the longer model</a></li><li><a href="#when-headroom-runs-short">When headroom runs short</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li><li><a href="../working-capital-schedule/">Working Capital Schedule</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

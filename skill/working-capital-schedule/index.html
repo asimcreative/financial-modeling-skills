@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working Capital Schedule: free agent skill | Financial Modeling Skills</title>
+<meta name="description" content="Forecasts receivables, inventory, payables, deferred revenue, accruals and prepayments using days, collection profiles or balance drivers, scaled correctly...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/financial-modeling-skills/skill/working-capital-schedule/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Financial Modeling Skills">
+<meta property="og:title" content="Working Capital Schedule: free agent skill | Financial Modeling Skills">
+<meta property="og:description" content="Forecasts receivables, inventory, payables, deferred revenue, accruals and prepayments using days, collection profiles or balance drivers, scaled correctly for monthly, quarterly or annual periods,...">
+<meta property="og:url" content="https://asimcreative.github.io/financial-modeling-skills/skill/working-capital-schedule/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/financial-modeling-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Working Capital Schedule","name":"Working Capital Schedule","description":"Forecasts receivables, inventory, payables, deferred revenue, accruals and prepayments using days, collection profiles or balance drivers, scaled correctly for monthly, quarterly or annual periods, and links the cash effect into the cash flow with the right sign. Use when someone asks \"how do I forecast working capital\", \"DSO DIO DPO in a model\", \"receivables days formula\", \"why is my cash flow wrong when sales grow\", \"change in working capital\", or needs a collections schedule.","url":"https://asimcreative.github.io/financial-modeling-skills/skill/working-capital-schedule/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"working capital schedule, financial-modeling, financial-model, three-statement-model, forecasting, excel","isPartOf":{"@type":"CreativeWork","name":"Financial Modeling Skills","url":"https://asimcreative.github.io/financial-modeling-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/financial-modeling-skills/skill/working-capital-schedule/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Financial Modeling Skills","item":"https://asimcreative.github.io/financial-modeling-skills/"},{"@type":"ListItem","position":2,"name":"Working Capital Schedule","item":"https://asimcreative.github.io/financial-modeling-skills/skill/working-capital-schedule/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Financial Modeling Skills</a> / Working Capital Schedule</nav>
+<h1>Working Capital Schedule</h1>
+<p>Forecasts receivables, inventory, payables, deferred revenue, accruals and prepayments using days, collection profiles or balance drivers, scaled correctly for monthly, quarterly or annual periods, and links the cash effect into the cash flow with the right sign. Use when someone asks &quot;how do I forecast working capital&quot;, &quot;DSO DIO DPO in a model&quot;, &quot;receivables days formula&quot;, &quot;why is my cash flow wrong when sales grow&quot;, &quot;change in working capital&quot;, or needs a collections schedule.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/financial-modeling-skills/blob/main/skills/working-capital-schedule/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 16 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.</p>
+<div class="layout">
+<article class="skill">
+<p>Profitable businesses run out of cash when they grow, because customers pay later than suppliers must be paid. The working capital schedule is where a model captures that gap. Getting the period scaling and the sign right matters more here than anywhere else in a forecast.</p>
+<h2 id="the-core-balances">The core balances</h2>
+<div class="table"><table><thead><tr><th>Balance</th><th>Driven by</th><th>Day count basis</th></tr></thead><tbody><tr><td>Trade receivables</td><td>Revenue (credit sales, ideally including sales tax if invoices include it)</td><td>Receivable days</td></tr><tr><td>Inventory</td><td>Cost of sales</td><td>Inventory days</td></tr><tr><td>Trade payables</td><td>Purchases, or cost of sales as a proxy</td><td>Payable days</td></tr><tr><td>Deferred revenue</td><td>Billings in advance</td><td>Months billed ahead</td></tr><tr><td>Accruals</td><td>Operating costs not yet invoiced</td><td>Days or months of cost</td></tr><tr><td>Prepayments</td><td>Costs paid in advance (rent, insurance, licences)</td><td>Months paid ahead</td></tr></tbody></table></div>
+<p>Use the historical-financials work to compute each ratio for past periods first. The forecast inputs should start near those values unless the user names a reason to change.</p>
+<h2 id="scale-days-to-the-period-length">Scale days to the period length</h2>
+<p>The days method sets a closing balance from activity in the period:</p>
+<pre><code class="language-text">receivables = revenue in period / days in period x receivable days
+inventory   = cost of sales in period / days in period x inventory days
+payables    = purchases in period / days in period x payable days</code></pre>
+<p>The days in period come from the timeline (about 30 for a month, about 91 for a quarter, 365 or 366 for a year). The classic error is using 365 with monthly revenue, which shrinks receivables by a factor of about 12 and makes cash look far better than it is.</p>
+<p>For monthly models, the days method breaks down when days exceed the period length and sales swing a lot, because 60 days of receivables really means two months of past sales, not 60/30 times this month's. Two better options:</p>
+<ul><li><strong>Collection profile.</strong> Take a share of each month's sales collected in that month, the next month, and later. Say 20% in the month, 70% next month, 9% the month after, 1% never collected. Receivables then equal sales not yet collected. This tracks seasonal businesses well.</li><li><strong>Lagged sum.</strong> For 60 days, receivables equal roughly the last two months of sales. Use when payment terms are uniform.</li></ul>
+<p>The profile shares are hypothetical above; take real ones from the user's aged receivables reports.</p>
+<h2 id="cash-flow-link-and-sign">Cash flow link and sign</h2>
+<p>The cash flow effect is the change in each balance, not the balance.</p>
+<pre><code class="language-text">Increase in receivables, inventory, prepayments  -&gt; cash outflow (negative)
+Increase in payables, accruals, deferred revenue -&gt; cash inflow (positive)
+
+cash effect of an asset balance     = opening balance - closing balance
+cash effect of a liability balance  = closing balance - opening balance</code></pre>
+<p>For the first forecast period, the opening balance is the last actual balance sheet. Check that link explicitly; a wrong opening balance creates a one-time cash swing in the first forecast period that looks like a real event.</p>
+<h2 id="things-experts-look-for">Things experts look for</h2>
+<ul><li><strong>Inventory days on cost of sales, not revenue.</strong> Using revenue understates days and mixes margin changes into stock.</li><li><strong>Payables on purchases.</strong> If inventory is growing, purchases exceed cost of sales. In a stock-heavy business, compute purchases = cost of sales + closing inventory - opening inventory, and drive payables from that.</li><li><strong>Sales tax.</strong> If invoices include sales tax, receivables include it too. Days computed on net revenue then look longer than the true terms. Either gross up revenue for the calculation or note the difference. Sales tax rules and filing timing vary by country; the tax owed to the authority is its own balance.</li><li><strong>Bad debts.</strong> Uncollected sales must leave receivables through a write-off or provision, or receivables grow forever.</li><li><strong>Year-end distortion.</strong> A balance sheet date can fall just before or after a big collection. Use an average of several month ends when setting days, if monthly data exists.</li><li><strong>Negative working capital</strong> is real for some businesses (customers pay up front, suppliers paid later). Do not &quot;fix&quot; it; check that it matches the business.</li><li><strong>Growth sensitivity.</strong> Ask the user to look at closing cash when revenue growth doubles in a sensitivity run. If cash rises with faster growth in a business that gives credit, the working capital link is broken.</li></ul>
+<h2 id="hand-the-user-the-summary">Hand the user the summary</h2>
+<p>Show each forecast day count next to its historical range, the cash tied up in working capital each year, and the change. Flag any input the agent set as a placeholder. Payment terms are commercial choices; any plan to change them with customers or suppliers is for the user to decide and negotiate.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/financial-modeling-skills --skill working-capital-schedule</code></pre><p>Or copy the <code>skills/working-capital-schedule</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#the-core-balances">The core balances</a></li><li><a href="#scale-days-to-the-period-length">Scale days to the period length</a></li><li><a href="#cash-flow-link-and-sign">Cash flow link and sign</a></li><li><a href="#things-experts-look-for">Things experts look for</a></li><li><a href="#hand-the-user-the-summary">Hand the user the summary</a></li></ul></div>
+<div class="box"><h2>More Financial Modeling Skills</h2><ul><li><a href="../balance-check-debugging/">Balance Check Debugging</a></li><li><a href="../cost-and-headcount-forecast/">Cost and Headcount Forecast</a></li><li><a href="../dcf-valuation-build/">DCF Valuation Build</a></li><li><a href="../debt-and-interest-schedule/">Debt and Interest Schedule</a></li><li><a href="../fixed-asset-schedule/">Fixed Asset Schedule</a></li><li><a href="../historical-financials-cleanup/">Historical Financials Cleanup</a></li><li><a href="../model-assumptions-log/">Model Assumptions Log</a></li><li><a href="../model-layout-standards/">Model Layout Standards</a></li><li><a href="../model-purpose-and-scope/">Model Purpose and Scope</a></li><li><a href="../model-review-checklist/">Model Review Checklist</a></li><li><a href="../revenue-driver-model/">Revenue Driver Model</a></li><li><a href="../scenario-switch-setup/">Scenario Switch Setup</a></li><li><a href="../sensitivity-table-builder/">Sensitivity Table Builder</a></li><li><a href="../thirteen-week-cash-forecast/">Thirteen-Week Cash Forecast</a></li><li><a href="../three-statement-linking/">Three-Statement Linking</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
