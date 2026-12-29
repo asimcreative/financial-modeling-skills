@@ -1,0 +1,22 @@
+{
+  "name": "financial-modeling-skills",
+  "version": "1.0.0",
+  "description": "Analysts and founders who build, check and explain financial models. 16 skills.",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "homepage": "https://asimcreative.github.io/financial-modeling-skills/",
+  "repository": "https://github.com/asimcreative/financial-modeling-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "financial-modeling",
+    "financial-model",
+    "three-statement-model"
+  ]
+}

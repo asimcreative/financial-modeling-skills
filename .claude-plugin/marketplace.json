@@ -1,0 +1,16 @@
+{
+  "name": "financial-modeling-skills",
+  "description": "Analysts and founders who build, check and explain financial models. 16 skills.",
+  "owner": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "plugins": [
+    {
+      "name": "financial-modeling-skills",
+      "source": "./",
+      "description": "Analysts and founders who build, check and explain financial models. 16 skills.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "financial-modeling-skills",
+  "title": "Financial Modeling Skills",
+  "headline": "analysts and founders who build, check and explain financial models",
+  "description": "Agent skills for three-statement models, scenarios and model review",
+  "intro": "Financial Modeling Skills is a free, open-source collection of 16 agent skills for building and checking financial models: three-statement links, revenue drivers, working capital, debt, scenarios, sensitivity tables, valuation and model review. Each skill is a SKILL.md file that tells an AI agent what to ask first, the order of work, the traps experts watch for and how to prove the numbers are right. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
+  "audience": "For finance analysts, accountants, founders, students and consultants who build forecasts in spreadsheets and want an agent that works like a careful modeller. You get a scoping note before the first formula, layouts others can follow, driver-based revenue and cost builds, schedules that link cleanly into balancing statements, scenario switches and sensitivity tables that tell the truth, and a review method that finds errors before a board, bank or investor does.",
+  "notice": "These skills teach modelling methods for education and planning. They are not financial, investment, tax or accounting advice. Forecasts and valuations are estimates that can be wrong, so confirm important decisions, tax rules and accounting treatments with a qualified professional.",
+  "accent": "#1f3a5f",
+  "category": "productivity",
+  "topics": ["agent-skills", "ai-agents", "claude-code", "codex", "skills", "financial-modeling", "financial-model", "three-statement-model", "forecasting", "excel", "spreadsheet", "dcf", "valuation", "sensitivity-analysis", "scenario-analysis", "cash-flow", "fpa", "corporate-finance", "budgeting"],
+  "tryFirst": [
+    { "problem": "My balance sheet does not balance and I cannot find why", "skill": "balance-check-debugging" },
+    { "problem": "I need to link my income statement, balance sheet and cash flow", "skill": "three-statement-linking" },
+    { "problem": "My revenue forecast is just last year plus 20 percent", "skill": "revenue-driver-model" },
+    { "problem": "The bank wants a downside case and a sensitivity table", "skill": "scenario-switch-setup" },
+    { "problem": "Someone sent me a model and I have to check it before the board meeting", "skill": "model-review-checklist" },
+    { "problem": "Will we have enough cash to pay staff over the next three months", "skill": "thirteen-week-cash-forecast" }
+  ],
+  "faq": [
+    { "q": "What is a three-statement financial model?", "a": "It is a forecast where the income statement, balance sheet and cash flow statement are linked, so profit flows into equity, balance sheet changes flow into cash, and cash is calculated rather than forced. A balance sheet that balances in every period is the proof that the links are complete." },
+    { "q": "Why does my model's balance sheet not balance?", "a": "Usually a balance sheet line has no matching cash flow line, a working capital change has the wrong sign, retained earnings are not linked to net income, or an opening balance points to the wrong cell. Looking at the size and pattern of the difference across periods narrows it down quickly." },
+    { "q": "What is the difference between a scenario and a sensitivity?", "a": "A sensitivity moves one or two inputs and shows how an output changes. A scenario changes a set of related drivers together to tell a different but coherent story, such as slower sales with later customer payments." },
+    { "q": "Should I forecast every cost as a percent of revenue?", "a": "No. Only truly variable costs move with revenue. Rent, salaries and most overheads are fixed or step costs, and forecasting them as a percent of revenue makes a downside case look far safer than it is." },
+    { "q": "How do I avoid circular references from interest in a model?", "a": "The simplest way is to charge interest on the opening debt and cash balances, which removes the loop. If you need average balances, turn on iterative calculation and add a breaker switch that can turn the loop off when an error appears." },
+    { "q": "Can these skills value my company for a sale or for tax?", "a": "They teach how to build and check a discounted cash flow model, but a valuation for a transaction, a dispute or a tax filing needs a qualified professional. The skills always present value as a range with its assumptions shown." }
+  ]
+}
