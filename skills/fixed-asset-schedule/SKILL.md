@@ -1,10 +1,10 @@
 ---
 name: fixed-asset-schedule
-description: Builds the capital expenditure, depreciation and amortisation schedule for a model, with a roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing asset base, disposals, and a separate note on tax depreciation. Use when someone asks "how do I model capex", "depreciation schedule", "depreciation waterfall", "PP&E roll-forward", "maintenance vs growth capex", or when depreciation in a model is a flat percent of revenue.
+description: Builds the capital expenditure, depreciation and amortisation schedule for a model, with a PP&E roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing asset base, disposals, and a separate note on tax depreciation. Use when someone asks "how do I model capex", "depreciation schedule in Excel", "depreciation waterfall", "PP&E roll-forward", "maintenance vs growth capex", "straight-line depreciation for new capex", or when depreciation in a model is a flat percent of revenue.
 license: MIT
 ---
 
-# Fixed Asset Schedule
+# Capex and Depreciation Schedule
 
 Capex is cash out now; depreciation spreads the cost over the years the asset is used. A model needs both, and they must agree: an asset cannot be depreciated past its cost, and new capex must start depreciating when it comes into use. This skill builds the schedule that keeps them consistent.
 
@@ -74,7 +74,7 @@ Tax rules usually set their own deduction rates for assets, often called capital
 - Cumulative depreciation per vintage never exceeds its cost less residual value.
 - Capex in the cash flow equals additions in the schedule, adjusted if some capex is unpaid at period end (capex creditors).
 - Depreciation in the first forecast year is close to the last actual year unless large capex or disposals explain the move.
-- Depreciation as a share of net book value is stable or moves for a reason.
+- Depreciation as a share of opening gross cost per class is stable or moves for a reason. Measured against net book value it rises naturally as assets age, so do not read that rise as an error.
 
 ## Present it
 

@@ -1,10 +1,10 @@
 ---
 name: historical-financials-cleanup
-description: Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items, balance in every year, and separate one-off items from recurring performance, with every adjustment written down. Use when someone asks to "load the historicals", "map the trial balance", "normalise EBITDA", "adjust for one-offs", "calendarise a different year end", or when forecast ratios need a reliable base from past years.
+description: Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items from the trial balance, balance in every year, and separate one-off items from recurring performance, with every adjustment written down. Use when someone asks to "load the historicals", "map the trial balance to my model", "normalise EBITDA", "adjusted EBITDA", "adjust for one-offs", "calendarise a different year end", or when forecast ratios need a reliable base from past years.
 license: MIT
 ---
 
-# Historical Financials Cleanup
+# Historical Financials Cleanup and EBITDA Normalisation
 
 Forecast assumptions are usually anchored on past ratios: growth, margins, collection days, capex as a share of sales. If the history is mapped wrongly, every anchor is wrong. This skill gets actuals into the model in a form that ties to the source and is fit to forecast from.
 
@@ -24,17 +24,17 @@ Use the same source type for every historical period where possible. If years co
 Build a mapping table rather than typing totals. Each ledger account maps to one model line.
 
 ```text
-Account code | Account name          | Model line        | Statement | Sign
-4000         | Product sales         | Revenue - product | IS        | +
-4100         | Service income        | Revenue - service | IS        | +
-5000         | Materials             | Cost of sales     | IS        | -
-1100         | Trade debtors         | Receivables       | BS        | +
-2100         | Trade creditors       | Payables          | BS        | -
+Account code | Account name          | Model line        | Statement | Flip
+4000         | Product sales         | Revenue - product | IS        | -1
+4100         | Service income        | Revenue - service | IS        | -1
+5000         | Materials             | Cost of sales     | IS        | +1
+1100         | Trade debtors         | Receivables       | BS        | +1
+2100         | Trade creditors       | Payables          | BS        | -1
 ```
 
-Then sum the trial balance by model line with SUMIFS. Benefits: a new account in next year's ledger shows up as unmapped instead of vanishing, and a reviewer can trace any number back to account codes.
+Most ledger exports show debits as positive and credits as negative, so revenue and payables arrive negative. The flip column turns them into the model's own sign convention (here every line shown positive, with costs subtracted in subtotals). Check which convention the export uses before trusting the example. Then sum the trial balance by model line with SUMIFS and apply the flip. Benefits: a new account in next year's ledger shows up as unmapped instead of vanishing, and a reviewer can trace any number back to account codes.
 
-Add two checks: the sum of mapped amounts equals the trial balance total (usually zero for a full trial balance), and the count of unmapped accounts is zero.
+Add two checks: the sum of the raw mapped amounts, before any flip, equals the trial balance total (zero for a full trial balance), and the count of unmapped accounts is zero.
 
 ## Tie out before you analyse
 

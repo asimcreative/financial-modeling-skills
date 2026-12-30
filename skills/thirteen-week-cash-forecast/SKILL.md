@@ -1,10 +1,10 @@
 ---
 name: thirteen-week-cash-forecast
-description: Builds a weekly direct cash forecast for about thirteen weeks from real receipts and payments, with customer collections by expected date, payroll and tax dates, supplier runs, debt service, minimum cash and facility headroom, and a weekly roll that compares forecast with actual. Use when someone asks for a "13 week cash flow", "weekly cash forecast", "short-term cash forecast", "will we make payroll", "cash crunch plan", or a lender or adviser has asked for a rolling cash forecast.
+description: Builds a weekly direct cash forecast for about thirteen weeks from real receipts and payments, with customer collections by expected date, payroll and tax dates, supplier runs, debt service, minimum cash and facility headroom, and a weekly roll that compares forecast with actual. Use when someone asks for a "13 week cash flow forecast", "weekly cash forecast template", "short-term cash forecast", "will we make payroll", "cash crunch plan", "liquidity forecast", or a lender or adviser has asked for a rolling cash forecast.
 license: MIT
 ---
 
-# Thirteen-Week Cash Forecast
+# 13-Week Cash Flow Forecast
 
 A three-statement model shows where the business is heading over years. A thirteen-week forecast shows whether it can pay its bills next Friday. It is built from expected receipts and payments, not from profit, and it is checked against actual bank balances every week. When cash is tight, it is the most important spreadsheet in the company.
 

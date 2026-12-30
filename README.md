@@ -1,6 +1,6 @@
-# Financial Modeling Skills: 16 agent skills for analysts and founders who build, check and explain financial models
+# Financial Modeling Skills: 16 agent skills for financial modeling in Excel or Google Sheets: three-statement models, DCF valuation, 13-week cash flow and model review
 
-**Financial Modeling Skills is a free, open-source collection of 16 agent skills for building and checking financial models: three-statement links, revenue drivers, working capital, debt, scenarios, sensitivity tables, valuation and model review. Each skill is a SKILL.md file that tells an AI agent what to ask first, the order of work, the traps experts watch for and how to prove the numbers are right. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.**
+**Financial Modeling Skills is a free, open-source collection of 16 agent skills for building and checking financial models in Excel or Google Sheets: three-statement models, DCF valuation, 13-week cash flow forecasts, revenue and headcount forecasts, debt schedules, scenario and sensitivity analysis, and model review. Each skill is a SKILL.md file that tells an AI agent what to ask first, the order of work, the traps experts watch for and how to prove the numbers are right. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.**
 
 [![CI](https://github.com/asimcreative/financial-modeling-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/financial-modeling-skills/actions/workflows/ci.yml) [![Skills: 16](https://img.shields.io/badge/skills-16-0c6b4e.svg)](#all-16-skills) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -36,11 +36,11 @@ To install by hand, copy a folder from `skills/` into your agent's skills folder
 | Skill | What it does |
 | --- | --- |
 | [balance-check-debugging](skills/balance-check-debugging/SKILL.md) | Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and testing each balance sheet movement against its cash flow line until the missing or wrong link is found, without plugging cash. |
-| [cost-and-headcount-forecast](skills/cost-and-headcount-forecast/SKILL.md) | Forecasts cost of sales and operating costs by how each cost really behaves (variable, fixed, step or semi-variable) and builds a headcount plan by role and start date with salary, employer costs, raises and hiring lag. |
-| [dcf-valuation-build](skills/dcf-valuation-build/SKILL.md) | Builds a discounted cash flow valuation on top of a forecast, with unlevered free cash flow, a documented discount rate, mid-period or date-based discounting, a terminal value cross-checked by growth and exit multiple, and a clear bridge from enterprise value to equity value per share. |
+| [cost-and-headcount-forecast](skills/cost-and-headcount-forecast/SKILL.md) | Forecasts cost of sales and operating expenses by how each cost really behaves (variable, fixed, step or semi-variable) and builds a headcount plan by role and start date with salary, part-time share, employer costs, raises and hiring lag. |
+| [dcf-valuation-build](skills/dcf-valuation-build/SKILL.md) | Builds a discounted cash flow (DCF) valuation on top of a forecast, with unlevered free cash flow, a documented WACC, mid-period or date-based discounting, a terminal value cross-checked by perpetuity growth and exit multiple, and a clear bridge from enterprise value to equity value per share. |
 | [debt-and-interest-schedule](skills/debt-and-interest-schedule/SKILL.md) | Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating interest, interest on cash, covenant tests, and safe handling of the interest circular reference. |
-| [fixed-asset-schedule](skills/fixed-asset-schedule/SKILL.md) | Builds the capital expenditure, depreciation and amortisation schedule for a model, with a roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing asset base, disposals, and a separate note on tax depreciation. |
-| [historical-financials-cleanup](skills/historical-financials-cleanup/SKILL.md) | Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items, balance in every year, and separate one-off items from recurring performance, with every adjustment written down. |
+| [fixed-asset-schedule](skills/fixed-asset-schedule/SKILL.md) | Builds the capital expenditure, depreciation and amortisation schedule for a model, with a PP&E roll-forward of asset balances, depreciation by asset class and by year of purchase, run-off of the existing asset base, disposals, and a separate note on tax depreciation. |
+| [historical-financials-cleanup](skills/historical-financials-cleanup/SKILL.md) | Brings past financial statements into a model so they tie to the source accounts, map cleanly to model line items from the trial balance, balance in every year, and separate one-off items from recurring performance, with every adjustment written down. |
 | [model-assumptions-log](skills/model-assumptions-log/SKILL.md) | Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence level and sensitivity note, and every change is recorded with who made it and why. |
 | [model-layout-standards](skills/model-layout-standards/SKILL.md) | Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas, one timeline, consistent columns, cell colour rules, sign conventions, period flags and a checks sheet. |
 | [model-purpose-and-scope](skills/model-purpose-and-scope/SKILL.md) | Turns a vague request for a financial model into a one-page scope note that names the decision the model supports, its users, the outputs, horizon, period length, level of detail, currency and what is left out, all agreed before any formula is written. |
@@ -57,11 +57,11 @@ To install by hand, copy a folder from `skills/` into your agent's skills folder
 | Your problem | Skill |
 | --- | --- |
 | My balance sheet does not balance and I cannot find why | [balance-check-debugging](skills/balance-check-debugging/SKILL.md) |
-| I need to link my income statement, balance sheet and cash flow | [three-statement-linking](skills/three-statement-linking/SKILL.md) |
+| I need to link my income statement, balance sheet and cash flow statement | [three-statement-linking](skills/three-statement-linking/SKILL.md) |
 | My revenue forecast is just last year plus 20 percent | [revenue-driver-model](skills/revenue-driver-model/SKILL.md) |
-| The bank wants a downside case and a sensitivity table | [scenario-switch-setup](skills/scenario-switch-setup/SKILL.md) |
+| I need a DCF valuation and I am not sure about WACC or terminal value | [dcf-valuation-build](skills/dcf-valuation-build/SKILL.md) |
 | Someone sent me a model and I have to check it before the board meeting | [model-review-checklist](skills/model-review-checklist/SKILL.md) |
-| Will we have enough cash to pay staff over the next three months | [thirteen-week-cash-forecast](skills/thirteen-week-cash-forecast/SKILL.md) |
+| Will we have enough cash to make payroll over the next 13 weeks | [thirteen-week-cash-forecast](skills/thirteen-week-cash-forecast/SKILL.md) |
 
 ## Who it is for
 
@@ -93,25 +93,25 @@ You can also name a skill yourself: "Use the balance-check-debugging skill."
 
 It is a forecast where the income statement, balance sheet and cash flow statement are linked, so profit flows into equity, balance sheet changes flow into cash, and cash is calculated rather than forced. A balance sheet that balances in every period is the proof that the links are complete.
 
-### Why does my model's balance sheet not balance?
+### Why does my balance sheet not balance in my financial model?
 
-Usually a balance sheet line has no matching cash flow line, a working capital change has the wrong sign, retained earnings are not linked to net income, or an opening balance points to the wrong cell. Looking at the size and pattern of the difference across periods narrows it down quickly.
+Usually a balance sheet line has no matching cash flow line, a working capital change has the wrong sign, retained earnings are not linked to net income, or an opening balance points to the wrong cell. The size and pattern of the difference across periods narrow it down quickly; never fix it by plugging cash.
 
-### What is the difference between a scenario and a sensitivity?
+### How do you calculate terminal value in a DCF?
 
-A sensitivity moves one or two inputs and shows how an output changes. A scenario changes a set of related drivers together to tell a different but coherent story, such as slower sales with later customer payments.
+Two common ways: perpetuity growth, final-year free cash flow x (1 + g) / (WACC - g), and exit multiple, a final-year metric such as EBITDA x a multiple. Compute both, check the multiple implied by the growth method and the growth implied by the multiple, and keep growth below the discount rate. A valuation for a sale, a dispute or a tax filing needs a qualified professional.
 
-### Should I forecast every cost as a percent of revenue?
+### What is a 13-week cash flow forecast?
 
-No. Only truly variable costs move with revenue. Rent, salaries and most overheads are fixed or step costs, and forecasting them as a percent of revenue makes a downside case look far safer than it is.
+It is a weekly forecast of actual receipts and payments for about the next quarter, used to see whether a business can pay its bills, payroll and debt service. Each week the past week is replaced with actual bank movements and a new week is added at the end.
 
-### How do I avoid circular references from interest in a model?
+### How do I avoid a circular reference from interest in Excel?
 
-The simplest way is to charge interest on the opening debt and cash balances, which removes the loop. If you need average balances, turn on iterative calculation and add a breaker switch that can turn the loop off when an error appears.
+The simplest way is to charge interest on the opening debt and cash balances, which removes the loop. If you need average balances, turn on iterative calculation and add a circuit breaker cell that can switch the loop off when an error appears.
 
-### Can these skills value my company for a sale or for tax?
+### What is the difference between scenario analysis and sensitivity analysis?
 
-They teach how to build and check a discounted cash flow model, but a valuation for a transaction, a dispute or a tax filing needs a qualified professional. The skills always present value as a range with its assumptions shown.
+Sensitivity analysis moves one or two inputs and shows how an output changes. Scenario analysis changes a set of related drivers together to tell a different but coherent story, such as slower sales with later customer payments.
 
 ### What are agent skills?
 

@@ -26,7 +26,7 @@ Tick each item, or write the issue ID from the log next to it. Items marked N/A 
 - [ ] Each row uses one consistent formula across periods.
 - [ ] No typed numbers inside formulas, except labelled constants.
 - [ ] No typed numbers in calculation rows (plugs).
-- [ ] Lookups use exact match where exact match is meant.
+- [ ] Lookups use exact match where exact match is meant. VLOOKUP and MATCH default to approximate match when the last argument is left out, which returns a wrong row without an error.
 - [ ] Sums include every row they should, including rows added later.
 - [ ] Fragile functions (OFFSET, INDIRECT) are avoided or justified.
 

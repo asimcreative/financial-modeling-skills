@@ -1,10 +1,10 @@
 ---
 name: cost-and-headcount-forecast
-description: Forecasts cost of sales and operating costs by how each cost really behaves (variable, fixed, step or semi-variable) and builds a headcount plan by role and start date with salary, employer costs, raises and hiring lag. Use when someone asks "how do I forecast expenses", "build a headcount plan", "payroll forecast", "operating cost budget", "fixed vs variable costs in my model", or when every cost line in a model is a percent of revenue.
+description: Forecasts cost of sales and operating expenses by how each cost really behaves (variable, fixed, step or semi-variable) and builds a headcount plan by role and start date with salary, part-time share, employer costs, raises and hiring lag. Use when someone asks "how do I forecast expenses", "opex forecast", "build a headcount plan", "payroll forecast", "salary budget for next year", "fixed vs variable costs in my model", or when every cost line in a model is a percent of revenue.
 license: MIT
 ---
 
-# Cost and Headcount Forecast
+# Operating Expense and Headcount Forecast
 
 The most common cost mistake in models is forecasting everything as a percent of revenue. It looks tidy in the base case and gives nonsense in a downside: rent, salaries and software fall as sales fall, so the model shows profit protecting itself. Costs need to be forecast by what drives them.
 
@@ -34,18 +34,20 @@ One row per person or per planned role. Columns hold inputs; the period grid hol
 
 ```text
 Inputs per row:  role | team | start date | end date | annual base salary
-                 | employer cost rate | benefits per month | raise % | raise month
+                 | FTE share (1 = full time) | employer cost rate | benefits per month
+                 | raise % | raise month
 Period grid:     active fraction = share of the period the person is employed
-                 salary cost     = annual salary / 12 x active fraction (monthly model)
+                 salary cost     = full-time annual salary / 12 x active fraction
+                                   x FTE share (monthly model)
                  employer cost   = salary cost x employer cost rate
                  benefits        = benefits per month x active fraction
-FTE              = active fraction (sum gives full-time equivalents per team)
+FTE              = active fraction x FTE share (sum gives full-time equivalents per team)
 ```
 
 Practical points:
 
 - **Active fraction handles mid-month starts.** A person starting on the 15th of a 30-day month is about half a month. For a simple model, many teams assume starts on the first of the month; state the rule.
-- **Employer costs differ by country and change over time.** Social contributions, pension contributions, payroll taxes and their thresholds and caps are set by law. Ask the user where staff are employed and take the rates from the official source or their payroll provider. Never fill them from memory.
+- **Employer costs differ by country and change over time.** Social contributions, pension contributions, payroll taxes and their thresholds and caps are set by law. Ask the user where staff are employed and take the rates from the official source or their payroll provider. Never fill them from memory. Where contributions start above a threshold or stop at a cap, one flat rate overstates the cost of low earners and understates or overstates high earners; compute it per person against the thresholds, or use the payroll provider's own costing.
 - **Raises take effect on a date.** Model them as a step on that date, not as a smooth monthly growth.
 - **Hiring lag.** Planned hires often start later than the plan says. Ask whether to add a delay input, and use it in the downside case.
 - **Recruitment and onboarding costs** (agency fees, equipment, software seats per person) belong in rows driven by the number of new starters.

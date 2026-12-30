@@ -1,10 +1,10 @@
 ---
 name: revenue-driver-model
-description: Builds a revenue forecast from the drivers that really create sales, such as customers and churn, units and price, capacity and utilisation, or pipeline and win rate, instead of a single growth percentage, and tests the result against history and capacity. Use when someone asks "how do I forecast revenue", "build revenue drivers", "subscription revenue model", "MRR and churn forecast", "bottom-up vs top-down revenue", or when a model's sales line is just last year plus a percent.
+description: Builds a revenue forecast from the drivers that really create sales, such as customers and churn, units and price, capacity and utilisation, or pipeline and win rate, instead of a single growth percentage, and tests the result against history and capacity. Use when someone asks "how do I forecast revenue", "driver-based revenue forecast", "subscription revenue model", "MRR and churn forecast", "SaaS revenue projections", "bottom-up vs top-down revenue", or when a model's sales line is just last year plus a percent.
 license: MIT
 ---
 
-# Revenue Driver Model
+# Driver-Based Revenue Forecast
 
 Revenue is usually the most important and least certain line in a model. A driver build makes the uncertainty visible: instead of arguing about "20% growth", people can argue about how many customers sign, at what price, and how many leave. Those are things a sales or operations team can check.
 

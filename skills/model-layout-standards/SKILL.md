@@ -1,10 +1,10 @@
 ---
 name: model-layout-standards
-description: Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas, one timeline, consistent columns, cell colour rules, sign conventions, period flags and a checks sheet. Use when starting a new model, when someone asks "how should I lay out my model", "model best practice", "my spreadsheet is a mess", "formatting standards for financial models", or before handing a model to a reviewer.
+description: Sets up the structure of a spreadsheet financial model so other people can follow, check and update it, with separate input, calculation and output areas, one timeline, consistent columns, cell colour rules, sign conventions, period flags and a checks sheet. Use when starting a new model in Excel or Google Sheets, when someone asks "how should I lay out my model", "financial modeling best practices", "my spreadsheet is a mess", "formatting standards for financial models", "input colour blue black green", or before handing a model to a reviewer.
 license: MIT
 ---
 
-# Model Layout Standards
+# Financial Model Layout and Formatting Standards
 
 A good layout lets a stranger find any number's source in under a minute. The rules below are a common, practical house style. If the user's firm or client already has a style guide, follow that instead and use this only to fill gaps.
 
@@ -47,7 +47,7 @@ Flags are 1 or 0 and are multiplied into formulas, for example `= forecast_flag 
 - **One formula per row.** The same formula runs across every period column. If one column needs different logic, use a flag, not an edited cell.
 - **No numbers typed inside formulas.** `=B5*1.2` hides an assumption. Put 1.2 on the inputs sheet with a label and a unit. Simple constants such as 12 months in a year or 100 to convert a percent are acceptable if labelled.
 - **Short formulas.** If a formula needs a scroll to read, split it across helper rows. Reviewers check rows, not puzzles.
-- **Avoid fragile functions.** OFFSET and INDIRECT break silently when rows move and slow the file. Prefer INDEX with MATCH, or XLOOKUP where every user's software supports it.
+- **Avoid fragile functions.** INDIRECT builds references from text, so it does not follow rows or sheets that are moved or renamed. OFFSET hides what it points at from the audit tools. Both are volatile, recalculating on every change, which slows large files. Prefer INDEX with MATCH, or XLOOKUP where every user's software supports it.
 - **No links to other files** unless the user insists. If they do, list each link on the cover sheet.
 - **No merged cells, no hidden rows.** Use grouping to fold detail. Hidden rows are where errors live.
 - **Each row has a label and a unit** (currency, units, %, days, x). Put units in their own column.

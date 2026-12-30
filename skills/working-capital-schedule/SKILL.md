@@ -1,10 +1,10 @@
 ---
 name: working-capital-schedule
-description: Forecasts receivables, inventory, payables, deferred revenue, accruals and prepayments using days, collection profiles or balance drivers, scaled correctly for monthly, quarterly or annual periods, and links the cash effect into the cash flow with the right sign. Use when someone asks "how do I forecast working capital", "DSO DIO DPO in a model", "receivables days formula", "why is my cash flow wrong when sales grow", "change in working capital", or needs a collections schedule.
+description: Forecasts receivables, inventory, payables, deferred revenue, accruals and prepayments using days, collection profiles or balance drivers, scaled correctly for monthly, quarterly or annual periods, and links the cash effect into the cash flow with the right sign. Use when someone asks "how do I forecast working capital", "DSO DIO DPO in a model", "receivables days formula", "change in net working capital", "why is my cash flow wrong when sales grow", "accounts receivable forecast", or needs a collections schedule.
 license: MIT
 ---
 
-# Working Capital Schedule
+# Working Capital Forecast (DSO, DIO, DPO)
 
 Profitable businesses run out of cash when they grow, because customers pay later than suppliers must be paid. The working capital schedule is where a model captures that gap. Getting the period scaling and the sign right matters more here than anywhere else in a forecast.
 
@@ -62,7 +62,7 @@ For the first forecast period, the opening balance is the last actual balance sh
 - **Bad debts.** Uncollected sales must leave receivables through a write-off or provision, or receivables grow forever.
 - **Year-end distortion.** A balance sheet date can fall just before or after a big collection. Use an average of several month ends when setting days, if monthly data exists.
 - **Negative working capital** is real for some businesses (customers pay up front, suppliers paid later). Do not "fix" it; check that it matches the business.
-- **Growth sensitivity.** Ask the user to look at closing cash when revenue growth doubles in a sensitivity run. If cash rises with faster growth in a business that gives credit, the working capital link is broken.
+- **Growth sensitivity.** Ask the user to double revenue growth in a sensitivity run and look at the working capital line in the cash flow. In a business that gives credit, the cash tied up in receivables and stock must rise with faster growth. If it does not move, or turns into an inflow, the link is broken. Closing cash alone can still rise if margins are high, so check the working capital line itself.
 
 ## Hand the user the summary
 

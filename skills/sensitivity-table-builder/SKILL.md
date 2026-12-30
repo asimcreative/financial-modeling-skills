@@ -1,10 +1,10 @@
 ---
 name: sensitivity-table-builder
-description: Builds one-way and two-way sensitivity tables and tornado charts that show how a chosen output such as cash, profit, IRR or valuation moves when key inputs change, with ranges grounded in history, a centre value that matches the base case, and fast, correct recalculation. Use when someone asks "make a sensitivity table", "two-way data table", "tornado chart", "which assumption matters most", "how sensitive is the valuation to WACC and growth", or "what-if table in my model".
+description: Builds one-way and two-way sensitivity tables and tornado charts that show how a chosen output such as cash, profit, IRR or valuation moves when key inputs change, with ranges grounded in history, a centre value that matches the base case, and fast, correct recalculation. Use when someone asks "make a sensitivity table", "sensitivity analysis in Excel", "two-way data table", "tornado chart", "which assumption matters most", "how sensitive is the valuation to WACC and growth", or "what-if table in my model".
 license: MIT
 ---
 
-# Sensitivity Table Builder
+# Sensitivity Analysis Tables and Tornado Charts
 
 A sensitivity table answers "how much does the answer move if this input is wrong?". Done well, it tells the user which two or three assumptions deserve their time. Done badly, with arbitrary ranges and a centre that does not match the model, it gives false comfort.
 
