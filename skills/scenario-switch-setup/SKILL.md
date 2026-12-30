@@ -1,10 +1,10 @@
 ---
 name: scenario-switch-setup
-description: Adds named scenarios such as base, upside and downside to a financial model with one selector cell, a scenario input block, coherent cases built from linked driver changes, a live-case label on every output and a results table that compares cases without stale pasted values. Use when someone asks "add scenarios to my model", "best case worst case", "downside case for the bank", "scenario manager", "how do I switch between cases", or "what happens to cash if sales fall".
+description: Adds named scenarios such as base, upside and downside to a financial model with one selector cell, a scenario input block, coherent cases built from linked driver changes, a live-case label on every output and a results table that compares cases without stale pasted values. Use when someone asks "add scenarios to my model", "scenario analysis in Excel", "best case worst case", "downside case for the bank", "scenario manager", "how do I switch between cases", or "what happens to cash if sales fall".
 license: MIT
 ---
 
-# Scenario Switch Setup
+# Scenario Analysis Setup: Base, Upside and Downside Cases
 
 Scenarios answer "what if the story is different", not "what if one number moves". A downside case is a coherent alternative future: sales slower, prices under pressure, customers paying later, hiring delayed. This skill wires such cases into a model so one cell switches all of them, and the outputs always say which case is showing.
 

@@ -1,10 +1,10 @@
 ---
 name: model-assumptions-log
-description: Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence level and sensitivity note, and every change is recorded with who made it and why. Use when someone asks "document my model assumptions", "assumptions sheet", "where did this number come from", "audit trail for the forecast", "handover notes for a model", or before sending a model to investors, lenders or a new owner.
+description: Creates and keeps an assumptions register for a financial model, so every key input has a plain description, unit, value, source, date, owner, confidence level and sensitivity note, and every change is recorded with who made it and why. Use when someone asks "document my model assumptions", "assumptions sheet template", "where did this number come from", "audit trail for the forecast", "change log for a financial model", "handover notes for a model", or before sending a model to investors, lenders or a new owner.
 license: MIT
 ---
 
-# Model Assumptions Log
+# Financial Model Assumptions Log and Change Log
 
 Six months after a model is built, nobody remembers why churn was 3% or where the rent figure came from. A reader who cannot trace an input will either distrust the whole model or, worse, trust a number nobody can defend. An assumptions log fixes both, and it makes updating the model much faster.
 

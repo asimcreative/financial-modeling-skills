@@ -1,10 +1,10 @@
 ---
 name: model-review-checklist
-description: Reviews a financial model built by someone else, in a fixed order from purpose and structure to integrity checks, formula consistency, hardcodes, timing, signs, assumptions and outputs, and records each finding with location, impact and severity in an issue log without silently changing the file. Use when someone asks "review my financial model", "check this spreadsheet for errors", "model audit", "sanity check the forecast", "is this model right", or before a model goes to a board, lender or investor.
+description: Reviews a financial model built by someone else, in a fixed order from purpose and structure to integrity checks, formula consistency, hardcodes, timing, signs, assumptions and outputs, and records each finding with location, impact and severity in an issue log without silently changing the file. Use when someone asks "review my financial model", "check this spreadsheet for errors", "financial model audit", "sanity check the forecast", "is this model right", "model review checklist", or before a model goes to a board, lender or investor.
 license: MIT
 ---
 
-# Model Review Checklist
+# Financial Model Review and Audit Checklist
 
 Spreadsheet errors are common and often invisible from the outputs. A review finds them by working through the model in a set order, so nothing depends on the reviewer's mood. The reviewer reports; the model owner fixes. The agent does not edit the user's file during a review unless the user asks for a specific fix.
 

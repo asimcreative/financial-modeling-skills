@@ -1,10 +1,10 @@
 ---
 name: three-statement-linking
-description: Connects the income statement, balance sheet and cash flow statement of a forecast so that net income flows to retained earnings, every balance sheet movement has a cash flow line, cash comes from the cash flow and not a plug, and the balance sheet balances in every period. Use when someone asks "how do I link the three statements", "build a three statement model", "integrated financial model", "indirect cash flow from my forecast", or has schedules built but no connected statements.
+description: Connects the income statement, balance sheet and cash flow statement of a forecast so that net income flows to retained earnings, every balance sheet movement has a cash flow line, cash comes from the cash flow and not a plug, and the balance sheet balances in every period. Use when someone asks "how do I link the three financial statements", "build a three statement model", "integrated financial model", "3 statement model in Excel", "indirect cash flow from my forecast", or has schedules built but no connected statements.
 license: MIT
 ---
 
-# Three-Statement Linking
+# Three-Statement Model: Linking the Financial Statements
 
 A three-statement model is integrated when cash is calculated, not forced. The balance sheet then balances as a proof that every flow was counted once. If cash is used as a balancing figure, the model can never prove itself, and errors hide inside the cash line.
 
@@ -31,8 +31,8 @@ Every balance sheet line other than cash must appear in the cash flow, either di
 | Tax payable | Tax schedule | Operating: tax expense less tax paid, or tax paid shown directly |
 | Debt | Debt schedule | Financing: drawdowns and repayments |
 | Share capital | Equity inputs | Financing: shares issued or bought back |
-| Retained earnings | Net income less dividends | Operating: net income; financing: dividends paid |
-| Dividends payable, if any | Dividend inputs | Financing: dividends paid in cash |
+| Retained earnings | Net income less dividends declared | Operating: net income; financing: dividends paid |
+| Dividends payable, if any | Dividend inputs | No extra line: dividends paid = declared - increase in dividends payable |
 | Cash | Cash flow statement | Closing cash |
 
 ## Indirect cash flow, written out

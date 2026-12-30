@@ -1,10 +1,10 @@
 ---
 name: debt-and-interest-schedule
-description: Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating interest, interest on cash, covenant tests, and safe handling of the interest circular reference. Use when someone asks "how do I model a loan", "debt schedule", "revolver in a model", "cash sweep", "interest circular reference", "covenant test", "net debt to EBITDA in my model", or when interest in a model is a fixed number.
+description: Models loans, bonds and revolving credit lines tranche by tranche, with drawdowns, scheduled and optional repayments, cash sweeps, fees, fixed or floating interest, interest on cash, covenant tests, and safe handling of the interest circular reference. Use when someone asks "how do I model a loan", "debt schedule in Excel", "loan amortization schedule for my model", "revolver in a model", "cash sweep", "interest circular reference", "covenant test", "net debt to EBITDA in my model", or when interest in a model is a fixed number.
 license: MIT
 ---
 
-# Debt and Interest Schedule
+# Debt Schedule, Interest and Revolver Model
 
 Debt links every statement: interest hits the income statement, balances sit on the balance sheet, and drawdowns and repayments move cash. The usual problems are a circular reference that crashes the file, repayments larger than the balance, and covenant tests computed on the wrong definition. This skill builds one block per tranche and keeps the circularity under control.
 
@@ -82,7 +82,7 @@ Headroom is the most useful number: by how much EBITDA could fall before the tes
 ## Checks and output
 
 - Sum of drawdowns minus repayments equals the change in balances.
-- Interest expense divided by average balance is close to the input rate.
+- Interest expense divided by the balance basis actually used (opening or average), scaled up to a full year, is close to the input rate plus margin.
 - No closing balance is negative; the revolver never exceeds its limit.
 - Debt on the balance sheet equals the schedule.
 

@@ -1,10 +1,10 @@
 ---
 name: balance-check-debugging
-description: Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and testing each balance sheet movement against its cash flow line until the missing or wrong link is found, without plugging cash. Use when someone says "my balance sheet doesn't balance", "balance check is not zero", "assets don't equal liabilities plus equity", "the model is out by a small amount", or "the difference grows every year".
+description: Finds why a financial model's balance sheet does not balance, by locating the first broken period, reading the size and pattern of the difference, and testing each balance sheet movement against its cash flow line until the missing or wrong link is found, without plugging cash. Use when someone says "my balance sheet doesn't balance", "balance sheet out of balance in Excel", "balance check is not zero", "assets don't equal liabilities plus equity", "the model is out by a small amount", or "the difference grows every year".
 license: MIT
 ---
 
-# Balance Check Debugging
+# Fix a Balance Sheet That Does Not Balance
 
 An unbalanced balance sheet is a symptom with only a few causes. Searching row by row is slow. Reading the shape of the difference first usually points to the cause in minutes. The goal is to fix the link, never to hide the gap.
 
@@ -12,7 +12,7 @@ An unbalanced balance sheet is a symptom with only a few causes. Searching row b
 
 Work on a copy. Ask the user before changing their model. Note the current difference in each period so you can see whether each fix helped.
 
-Turn off iterative calculation (or flip the circuit breaker) if the model has an interest loop. A circular reference can spread a small error into every period and make the pattern unreadable. Re-enable it only after the balance is fixed.
+If the model has an interest loop, set its circuit breaker to the non-circular option (interest on opening balances, or zero) before you start. A circular reference spreads a small error into every period and makes the pattern unreadable, and just switching off iterative calculation leaves stale values and circular-reference warnings instead. Turn the loop back on only after the balance is fixed, then check it still balances.
 
 ## Read the pattern
 

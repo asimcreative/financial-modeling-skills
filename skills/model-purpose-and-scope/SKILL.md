@@ -1,10 +1,10 @@
 ---
 name: model-purpose-and-scope
-description: Turns a vague request for a financial model into a one-page scope note that names the decision the model supports, its users, the outputs, horizon, period length, level of detail, currency and what is left out, all agreed before any formula is written. Use when someone says "build me a financial model", "I need a forecast for my business", "model for investors", "budget model", "where do I start my projections", or hands over a half-built spreadsheet with no clear purpose.
+description: Turns a vague request for a financial model into a one-page scope note that names the decision the model supports, its users, the outputs, horizon, period length, level of detail, currency and what is left out, all agreed before any formula is written. Use when someone says "build me a financial model", "I need financial projections for my business", "startup financial model for investors", "budget model", "where do I start my projections", "how detailed should my model be", or hands over a half-built spreadsheet with no clear purpose.
 license: MIT
 ---
 
-# Model Purpose and Scope
+# Scope a Financial Model Before You Build It
 
 Most failed models fail before the first formula. They answer a question nobody asked, carry far more detail than the decision needs, or cannot be updated by the person who has to live with them. This skill produces a short scope note and gets the user to agree to it. Building starts only after that.
 

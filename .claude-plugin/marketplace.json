@@ -1,6 +1,6 @@
 {
   "name": "financial-modeling-skills",
-  "description": "Analysts and founders who build, check and explain financial models. 16 skills.",
+  "description": "Financial modeling in Excel or Google Sheets: three-statement models, DCF valuation, 13-week cash flow and model review. 16 skills.",
   "owner": {
     "name": "Muhammad Asim Saleem",
     "url": "https://www.asimsaleem.dev"
@@ -9,7 +9,7 @@
     {
       "name": "financial-modeling-skills",
       "source": "./",
-      "description": "Analysts and founders who build, check and explain financial models. 16 skills.",
+      "description": "Financial modeling in Excel or Google Sheets: three-statement models, DCF valuation, 13-week cash flow and model review. 16 skills.",
       "category": "productivity"
     }
   ]
